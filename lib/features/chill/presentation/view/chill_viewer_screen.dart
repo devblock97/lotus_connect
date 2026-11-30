@@ -338,6 +338,33 @@ class _ChillViewerScreenState extends ConsumerState<ChillViewerScreen> {
     }
   }
 
+  Future<void> _openCreateChill() async {
+    unawaited(HapticFeedback.lightImpact());
+    for (final entry in _videoPool.values) {
+      if (entry.isInitialized && !entry.isDisposed) {
+        unawaited(entry.controller.pause().catchError((Object _) {}));
+      }
+    }
+
+    final created = await CreateChillScreen.open(context);
+    if (!mounted) return;
+
+    final latestChills = ref.read(chillNotifierProvider).chills;
+    if (created != null && latestChills.isNotEmpty) {
+      setState(() => _currentIndex = 0);
+      if (_pageController.hasClients) {
+        _pageController.jumpToPage(0);
+      }
+      _syncChillWindow(0, latestChills);
+    } else if (_isCurrentlyScreenVisible() && latestChills.isNotEmpty) {
+      final safeIndex = _currentIndex.clamp(0, latestChills.length - 1);
+      final active = _videoPool[latestChills[safeIndex].id];
+      if (active != null && active.isInitialized && !active.isDisposed) {
+        unawaited(active.controller.play().catchError((Object _) {}));
+      }
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final chillState = ref.watch(chillNotifierProvider);
@@ -474,6 +501,17 @@ class _ChillViewerScreenState extends ConsumerState<ChillViewerScreen> {
                 },
                 child: Text(loc.clearTagFilter),
               ),
+            ] else ...[
+              AppGap.vLg,
+              FilledButton.icon(
+                key: const ValueKey('chill_empty_create_button'),
+                onPressed: _openCreateChill,
+                icon: const Icon(
+                  CupertinoIcons.videocam_fill,
+                  size: AppSize.iconSm,
+                ),
+                label: Text(loc.createChill),
+              ),
             ],
           ],
         ),
@@ -598,6 +636,29 @@ class _ChillViewerScreenState extends ConsumerState<ChillViewerScreen> {
                 ),
               ],
               const Spacer(),
+              // Create Chill button (Facebook Reels camera shortcut)
+              Tooltip(
+                message: loc.createChill,
+                child: GestureDetector(
+                  key: const ValueKey('chill_top_create_button'),
+                  onTap: _openCreateChill,
+                  child: Container(
+                    padding: AppPadding.sm,
+                    decoration: BoxDecoration(
+                      color: AppColor.mediaBackdrop
+                          .of(context)
+                          .withValues(alpha: 0.45),
+                      shape: BoxShape.circle,
+                    ),
+                    child: Icon(
+                      CupertinoIcons.camera_fill,
+                      color: AppColor.onMedia.of(context),
+                      size: AppSize.iconSm,
+                    ),
+                  ),
+                ),
+              ),
+              AppGap.hSm,
               // Mute / Unmute button
               GestureDetector(
                 onTap: () {

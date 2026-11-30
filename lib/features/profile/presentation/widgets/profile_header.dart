@@ -74,7 +74,7 @@ class ProfileHeader extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          // 1. Cover Photo + Overlapping Avatar Stack
+          // Cover Photo + Overlapping Avatar Stack
           SizedBox(
             height: 256,
             child: Stack(
@@ -312,7 +312,7 @@ class ProfileHeader extends StatelessWidget {
             ),
           ),
 
-          // 2. Name, @username, Close Friend badge, Bio, Stats
+          // Name, @username, Close Friend badge, Bio, Stats
           Padding(
             padding: const EdgeInsets.fromLTRB(
               AppSize.lg,
@@ -432,7 +432,7 @@ class ProfileHeader extends StatelessWidget {
 
                 AppGap.vLg,
 
-                // 3. Facebook Action Buttons Row
+                // Action Buttons Row
                 if (profile.isSelf)
                   _buildSelfActions(context, theme, isDark, loc)
                 else

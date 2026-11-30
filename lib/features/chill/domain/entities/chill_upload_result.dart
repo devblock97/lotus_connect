@@ -7,6 +7,8 @@ class ChillUploadResult {
     this.thumbnailUrl,
     this.duration,
     this.aspectRatio,
+    this.width,
+    this.height,
   });
 
   factory ChillUploadResult.fromJson(Map<String, dynamic> json) {
@@ -17,8 +19,9 @@ class ChillUploadResult {
       thumbnailUrl: (json['thumbnailUrl'] ?? json['thumbnail_url']) as String?,
       duration: (json['duration'] as num?)?.toDouble(),
       aspectRatio:
-          (json['aspectRatio'] as double? ?? json['aspect_ratio'] as num?)
-              ?.toDouble(),
+          ((json['aspectRatio'] ?? json['aspect_ratio']) as num?)?.toDouble(),
+      width: (json['width'] as num?)?.toInt(),
+      height: (json['height'] as num?)?.toInt(),
     );
   }
 
@@ -26,11 +29,15 @@ class ChillUploadResult {
   final String? thumbnailUrl;
   final double? duration;
   final double? aspectRatio;
+  final int? width;
+  final int? height;
 
   Map<String, dynamic> toJson() => {
         'videoUrl': videoUrl,
         if (thumbnailUrl != null) 'thumbnailUrl': thumbnailUrl,
         if (duration != null) 'duration': duration,
         if (aspectRatio != null) 'aspectRatio': aspectRatio,
+        if (width != null) 'width': width,
+        if (height != null) 'height': height,
       };
 }

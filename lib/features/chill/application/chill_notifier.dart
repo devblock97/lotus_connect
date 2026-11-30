@@ -453,6 +453,24 @@ class ChillNotifier extends StateNotifier<ChillState> {
     return true;
   }
 
+  /// Prepends a newly created Chill directly into the feed list.
+  void prependChill(ChillItem created) {
+    final withoutDuplicate =
+        state.chills.where((c) => c.id != created.id).toList();
+    state = state.copyWith(
+      chills: [created, ...withoutDuplicate],
+      status: ChillStatus.success,
+    );
+  }
+
+  /// Replaces an updated Chill in-place inside the feed list.
+  void replaceChill(ChillItem updated) {
+    state = state.copyWith(
+      chills:
+          state.chills.map((c) => c.id == updated.id ? updated : c).toList(),
+    );
+  }
+
   /// Creates a new Chill and prepends it to the feed.
   Future<ChillItem?> createChill(CreateChillParams params) async {
     final useCase = _createChillUseCase;

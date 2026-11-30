@@ -51,7 +51,10 @@ abstract class ChillRemoteDataSource {
 
   Future<ChillItem> shareChill(String chillId);
 
-  Future<ChillUploadResult> uploadChillVideo(String filePath);
+  Future<ChillUploadResult> uploadChillVideo(
+    String filePath, {
+    void Function(int sent, int total)? onSendProgress,
+  });
 }
 
 class ChillRemoteDataSourceImpl implements ChillRemoteDataSource {
@@ -344,7 +347,10 @@ class ChillRemoteDataSourceImpl implements ChillRemoteDataSource {
   }
 
   @override
-  Future<ChillUploadResult> uploadChillVideo(String filePath) async {
+  Future<ChillUploadResult> uploadChillVideo(
+    String filePath, {
+    void Function(int sent, int total)? onSendProgress,
+  }) async {
     try {
       final fileName = filePath.split('/').last;
       final formData = FormData.fromMap({
@@ -355,6 +361,7 @@ class ChillRemoteDataSourceImpl implements ChillRemoteDataSource {
         ApiConstants.upload,
         data: formData,
         options: Options(contentType: 'multipart/form-data'),
+        onSendProgress: onSendProgress,
       );
 
       final data = response.data;

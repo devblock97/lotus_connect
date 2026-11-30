@@ -1481,4 +1481,176 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get chillDeleteFailed => 'Failed to delete Chill.';
+
+  @override
+  String get chillTabQuickAction => 'Chill';
+
+  @override
+  String get createChill => 'Create Chill';
+
+  @override
+  String get newChill => 'New Chill';
+
+  @override
+  String get editChill => 'Edit Chill';
+
+  @override
+  String get chillCaptureHeadline => 'Create a short video';
+
+  @override
+  String get chillCaptureSubtitle =>
+      'Record with camera or pick a clip from your gallery to edit like Reels';
+
+  @override
+  String get chillRecordVideo => 'Record video';
+
+  @override
+  String chillRecordUpTo(int seconds) {
+    return 'Up to ${seconds}s';
+  }
+
+  @override
+  String get chillGalleryUpload => 'Upload clip';
+
+  @override
+  String get chillDurationLabel => 'Length';
+
+  @override
+  String get chillFlipCamera => 'Flip';
+
+  @override
+  String get chillAudioTool => 'Audio';
+
+  @override
+  String get chillTextTool => 'Text';
+
+  @override
+  String get chillEffectsTool => 'Effects';
+
+  @override
+  String get chillSpeedTool => 'Speed';
+
+  @override
+  String get chillTrimTool => 'Trim';
+
+  @override
+  String get chillReplaceClip => 'Replace clip';
+
+  @override
+  String get chillNextStep => 'Next';
+
+  @override
+  String get chillOriginalAudio => 'Original Audio';
+
+  @override
+  String get chillMuteOriginalAudio => 'Mute original audio';
+
+  @override
+  String get chillAudioSheetTitle => 'Add audio';
+
+  @override
+  String get chillAudioSearchHint => 'Search tracks or moods...';
+
+  @override
+  String get chillCustomAudioTitle => 'Custom audio title';
+
+  @override
+  String get chillCustomAudioArtist => 'Artist (optional)';
+
+  @override
+  String get chillApplyCustomAudio => 'Use custom audio';
+
+  @override
+  String get chillCuratedTracks => 'Featured sounds';
+
+  @override
+  String get chillTrimVideoTitle => 'Trim clip';
+
+  @override
+  String get chillEditCover => 'Edit cover';
+
+  @override
+  String get chillSelectCoverTitle => 'Select cover';
+
+  @override
+  String get chillSelectFrameHint => 'Drag to pick a frame from your video';
+
+  @override
+  String get chillAddCoverFromGallery => 'Add from gallery';
+
+  @override
+  String get chillCaptionHint => 'Describe your Chill, add #hashtags...';
+
+  @override
+  String get chillAddTopicsTitle => 'Hashtags & Topics';
+
+  @override
+  String get chillAddTagHint => 'Add a tag (e.g. travel)';
+
+  @override
+  String get chillSuggestedTopics => 'Suggested';
+
+  @override
+  String get chillAudienceTitle => 'Who can see this Chill?';
+
+  @override
+  String get chillLocationTitle => 'Add location';
+
+  @override
+  String get chillAllowComments => 'Allow comments';
+
+  @override
+  String get chillAllowCommentsSubtitle =>
+      'Let viewers leave comments on this Chill';
+
+  @override
+  String get chillAllowRemix => 'Allow remixing';
+
+  @override
+  String get chillAllowRemixSubtitle =>
+      'Let others create remix Chills using your video';
+
+  @override
+  String get chillShareNow => 'Share Now';
+
+  @override
+  String get chillSaveChanges => 'Save Changes';
+
+  @override
+  String get chillUploadingThumbnail => 'Uploading cover image...';
+
+  @override
+  String chillUploadingVideo(int percent) {
+    return 'Uploading video ($percent%)...';
+  }
+
+  @override
+  String get chillPublishing => 'Publishing your Chill...';
+
+  @override
+  String get chillUpdating => 'Updating your Chill...';
+
+  @override
+  String get chillSharedSuccess => 'Chill shared successfully!';
+
+  @override
+  String get chillUpdatedSuccess => 'Chill updated successfully!';
+
+  @override
+  String get chillShareFailed => 'Failed to share Chill. Please try again.';
+
+  @override
+  String get chillDiscardTitle => 'Discard Chill?';
+
+  @override
+  String get chillDiscardMessage =>
+      'If you leave now, your edits and selected clip will be lost.';
+
+  @override
+  String chillRemixingAuthor(String username) {
+    return 'Remixing @$username';
+  }
+
+  @override
+  String get chillRemixAction => 'Remix this Chill';
 }

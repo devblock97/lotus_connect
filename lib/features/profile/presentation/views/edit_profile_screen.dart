@@ -251,7 +251,7 @@ class _EditProfileScreenState extends ConsumerState<EditProfileScreen> {
         child: ListView(
           padding: AppPadding.screen,
           children: [
-            // 1. Profile Picture Section
+            // Profile Picture Section
             _buildSectionHeader(
               context: context,
               title: loc?.profilePicture ?? 'Profile Picture',
@@ -293,7 +293,7 @@ class _EditProfileScreenState extends ConsumerState<EditProfileScreen> {
             const Divider(),
             AppGap.vMd,
 
-            // 2. Cover Photo Section
+            // Cover Photo Section
             _buildSectionHeader(
               context: context,
               title: loc?.coverPhoto ?? 'Cover Photo',
@@ -352,7 +352,7 @@ class _EditProfileScreenState extends ConsumerState<EditProfileScreen> {
             const Divider(),
             AppGap.vMd,
 
-            // 3. Bio Section
+            // Bio Section
             Text(
               loc?.bioLabel ?? 'Bio',
               style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w800),
@@ -375,7 +375,7 @@ class _EditProfileScreenState extends ConsumerState<EditProfileScreen> {
             const Divider(),
             AppGap.vMd,
 
-            // 4. Details Section (Full Name, Location, Website)
+            // Details Section (Full Name, Location, Website)
             Text(
               loc?.detailsSectionTitle ?? 'Details',
               style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w800),

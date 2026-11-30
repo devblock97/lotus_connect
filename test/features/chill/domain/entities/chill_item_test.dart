@@ -131,7 +131,8 @@ void main() {
       final json = params.toJson();
       expect(json['postType'], 'chill');
       expect(json['videoUrl'], 'http://localhost:8080/my_reel.mp4');
-      expect(json['caption'], 'My first chill video');
+      expect(json['content'], 'My first chill video');
+      expect(json.containsKey('caption'), isFalse);
       expect(json['audioTitle'], 'Original Audio');
       expect(json['tags'], ['chill', 'reels']);
       expect(json['visibility'], 'public');
@@ -146,7 +147,8 @@ void main() {
       );
 
       final json = params.toJson();
-      expect(json['caption'], 'Updated caption');
+      expect(json['content'], 'Updated caption');
+      expect(json.containsKey('caption'), isFalse);
       expect(json['audioTitle'], 'New Audio');
       expect(json['visibility'], 'friends');
     });

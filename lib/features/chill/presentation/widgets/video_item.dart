@@ -9,10 +9,16 @@ import 'package:lotus_connect/app/theme/app_color.dart';
 import 'package:lotus_connect/app/theme/app_size.dart';
 import 'package:lotus_connect/core/utils/media_url_normalizer.dart';
 import 'package:lotus_connect/features/chill/application/chill_provider.dart';
+import 'package:lotus_connect/features/chill/application/create_chill_state.dart';
 import 'package:lotus_connect/features/chill/domain/entities/chill_item.dart';
+import 'package:lotus_connect/features/chill/domain/entities/update_chill_params.dart';
+import 'package:lotus_connect/features/chill/presentation/view/create_chill_screen.dart';
+import 'package:lotus_connect/features/chill/presentation/widgets/chill_overlay_renderer.dart';
 import 'package:lotus_connect/features/home/application/video_pre_cache_manager.dart';
+import 'package:lotus_connect/features/home/presentation/models/story_sticker_item.dart';
 import 'package:lotus_connect/features/home/presentation/widgets/post_comments_sheet.dart';
 import 'package:lotus_connect/features/home/presentation/widgets/post_options_sheet.dart';
+import 'package:lotus_connect/features/home/presentation/widgets/post_privacy_sheet.dart';
 import 'package:lotus_connect/features/profile/presentation/views/profile_screen.dart';
 import 'package:lotus_connect/features/settings/application/settings_providers.dart';
 import 'package:lotus_connect/l10n/app_localizations.dart';
@@ -112,6 +118,24 @@ class _VideoItemState extends ConsumerState<VideoItem>
   void _startActivePlayback() {
     final controller = _controller;
     if (controller == null || !_isInitialized) return;
+    final metadata = widget.chill.metadata;
+    final speed = (metadata?['playbackSpeed'] as num?)?.toDouble();
+    if (speed != null && speed >= 0.5 && speed <= 2.0 && speed != 1.0) {
+      unawaited(controller.setPlaybackSpeed(speed).catchError((Object _) {}));
+    }
+    final trimStartMs = (metadata?['trimStartMs'] as num?)?.toInt();
+    if (trimStartMs != null &&
+        trimStartMs > 0 &&
+        controller.value.position.inMilliseconds < trimStartMs) {
+      unawaited(
+        controller
+            .seekTo(Duration(milliseconds: trimStartMs))
+            .catchError((Object _) {}),
+      );
+    }
+    if (metadata?['isMuted'] == true) {
+      unawaited(controller.setVolume(0).catchError((Object _) {}));
+    }
     unawaited(controller.play().catchError((Object _) {}));
     _watchStopwatch.start();
     unawaited(_discAnimController.repeat());
@@ -190,6 +214,18 @@ class _VideoItemState extends ConsumerState<VideoItem>
     final value = _controller!.value;
     final duration = value.duration;
     final position = value.position;
+
+    final metadata = widget.chill.metadata;
+    final trimStartMs = (metadata?['trimStartMs'] as num?)?.toInt() ?? 0;
+    final trimEndMs = (metadata?['trimEndMs'] as num?)?.toInt() ?? 0;
+    if (trimEndMs > trimStartMs && position.inMilliseconds >= trimEndMs - 100) {
+      _hasRecordedCompletion = true;
+      unawaited(
+        _controller!
+            .seekTo(Duration(milliseconds: trimStartMs))
+            .catchError((Object _) {}),
+      );
+    }
 
     if (!_hasRecordedCompletion &&
         duration.inMilliseconds > 0 &&
@@ -327,12 +363,14 @@ class _VideoItemState extends ConsumerState<VideoItem>
                     ),
                   ),
                 if (_isInitialized && _controller != null && !_hasError)
-                  Center(
-                    child: AspectRatio(
-                      aspectRatio: _controller!.value.aspectRatio > 0
-                          ? _controller!.value.aspectRatio
-                          : chill.aspectRatio,
-                      child: VideoPlayer(_controller!),
+                  _wrapWithSavedFilter(
+                    Center(
+                      child: AspectRatio(
+                        aspectRatio: _controller!.value.aspectRatio > 0
+                            ? _controller!.value.aspectRatio
+                            : chill.aspectRatio,
+                        child: VideoPlayer(_controller!),
+                      ),
                     ),
                   )
                 else if (_hasError)
@@ -367,6 +405,9 @@ class _VideoItemState extends ConsumerState<VideoItem>
             ),
           ),
         ),
+
+        // 1b. Saved Creative Overlays (Text & Stickers from Chill Studio)
+        ..._buildSavedOverlays(context, chill),
 
         // 2. Bottom Gradient Shadow for text legibility
         Positioned(
@@ -485,33 +526,36 @@ class _VideoItemState extends ConsumerState<VideoItem>
                 onPressed: () => _openOptions(context, isAuthor: isAuthor),
               ),
               AppGap.vLg,
-              // Rotating Audio Disc
-              RotationTransition(
-                turns: _discAnimController,
-                child: Container(
-                  width: AppSize.avatarMd,
-                  height: AppSize.avatarMd,
-                  padding: const EdgeInsets.all(AppSize.chipVertical),
-                  decoration: BoxDecoration(
-                    shape: BoxShape.circle,
-                    color: AppColor.mediaLoaderBg.of(context),
-                    border: AppBorder.all(
-                      AppColor.onMedia38.of(context),
-                      width: AppSize.borderMedium,
+              // Rotating Audio Disc (tap to view audio / remix)
+              GestureDetector(
+                onTap: () => _openAudioRemixSheet(context),
+                child: RotationTransition(
+                  turns: _discAnimController,
+                  child: Container(
+                    width: AppSize.avatarMd,
+                    height: AppSize.avatarMd,
+                    padding: const EdgeInsets.all(AppSize.chipVertical),
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      color: AppColor.mediaLoaderBg.of(context),
+                      border: AppBorder.all(
+                        AppColor.onMedia38.of(context),
+                        width: AppSize.borderMedium,
+                      ),
                     ),
-                  ),
-                  child: CircleAvatar(
-                    backgroundColor: AppColor.dangerAccent.of(context),
-                    backgroundImage: avatarUrl != null
-                        ? CachedNetworkImageProvider(avatarUrl)
-                        : null,
-                    child: avatarUrl == null
-                        ? Icon(
-                            CupertinoIcons.music_note,
-                            color: AppColor.onMedia.of(context),
-                            size: AppSize.iconXs,
-                          )
-                        : null,
+                    child: CircleAvatar(
+                      backgroundColor: AppColor.dangerAccent.of(context),
+                      backgroundImage: avatarUrl != null
+                          ? CachedNetworkImageProvider(avatarUrl)
+                          : null,
+                      child: avatarUrl == null
+                          ? Icon(
+                              CupertinoIcons.music_note,
+                              color: AppColor.onMedia.of(context),
+                              size: AppSize.iconXs,
+                            )
+                          : null,
+                    ),
                   ),
                 ),
               ),
@@ -848,6 +892,24 @@ class _VideoItemState extends ConsumerState<VideoItem>
       context,
       post: widget.chill.toPostItem(),
       isAuthor: isAuthor,
+      onEdit: () async {
+        unawaited(_controller?.pause().catchError((Object _) {}));
+        await CreateChillScreen.open(context, chillToEdit: widget.chill);
+      },
+      onChangePrivacy: () async {
+        final chosen = await PostPrivacySheet.show(
+          context,
+          widget.chill.visibility,
+        );
+        if (chosen != null && chosen != widget.chill.visibility) {
+          await ref.read(chillNotifierProvider.notifier).updateChill(
+                UpdateChillParams(
+                  chillId: widget.chill.id,
+                  visibility: chosen,
+                ),
+              );
+        }
+      },
       onDelete: () async {
         final deleted = await ref
             .read(chillNotifierProvider.notifier)
@@ -864,6 +926,193 @@ class _VideoItemState extends ConsumerState<VideoItem>
         }
       },
     );
+  }
+
+  void _openAudioRemixSheet(BuildContext context) {
+    HapticFeedback.selectionClick();
+    final loc = AppLocalizations.of(context)!;
+    final chill = widget.chill;
+    final allowRemix = chill.metadata?['allowRemix'] as bool? ?? true;
+    final audioName = chill.audioTitle ??
+        chill.audio?.title ??
+        loc.originalAudioByAuthor(
+          chill.author.fullName ?? chill.author.username,
+        );
+
+    showModalBottomSheet<void>(
+      context: context,
+      backgroundColor: AppColor.mediaDarkSurface.of(context),
+      shape: const RoundedRectangleBorder(
+        borderRadius: AppRadius.bottomSheetTop,
+      ),
+      builder: (sheetCtx) => SafeArea(
+        child: Padding(
+          padding: AppPadding.bottomSheet,
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Row(
+                children: [
+                  Container(
+                    width: AppSize.avatarLg,
+                    height: AppSize.avatarLg,
+                    decoration: BoxDecoration(
+                      borderRadius: AppRadius.md,
+                      gradient: LinearGradient(
+                        colors: [
+                          AppColor.livePink.of(context),
+                          AppColor.purpleAccent.of(context),
+                        ],
+                      ),
+                    ),
+                    child: Icon(
+                      CupertinoIcons.music_note_2,
+                      color: AppColor.onMedia.of(context),
+                    ),
+                  ),
+                  AppGap.hMd,
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          audioName,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: TextStyle(
+                            color: AppColor.onMedia.of(context),
+                            fontSize: 15,
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
+                        if (chill.audioArtist != null) ...[
+                          AppGap.vXxs,
+                          Text(
+                            chill.audioArtist!,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: TextStyle(
+                              color: AppColor.onMedia60.of(context),
+                              fontSize: 12.5,
+                            ),
+                          ),
+                        ],
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+              if (allowRemix) ...[
+                AppGap.vLg,
+                FilledButton.icon(
+                  onPressed: () {
+                    Navigator.of(sheetCtx).pop();
+                    unawaited(_controller?.pause().catchError((Object _) {}));
+                    unawaited(
+                      CreateChillScreen.open(
+                        context,
+                        remixParentChill: chill,
+                      ),
+                    );
+                  },
+                  style: FilledButton.styleFrom(
+                    backgroundColor: AppColor.livePink.of(context),
+                    foregroundColor: AppColor.onMedia.of(context),
+                    minimumSize: const Size.fromHeight(AppSize.buttonHeightMd),
+                    shape: AppBorder.pill(),
+                  ),
+                  icon: const Icon(
+                    CupertinoIcons.arrow_2_circlepath,
+                    size: AppSize.iconSm,
+                  ),
+                  label: Text(loc.chillRemixAction),
+                ),
+              ],
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _wrapWithSavedFilter(Widget child) {
+    final filterId = widget.chill.metadata?['filter'] as String?;
+    final filter = resolveChillFilter(filterId);
+    if (filter.colorFilter == null) return child;
+    return ColorFiltered(
+      colorFilter: filter.colorFilter!,
+      child: child,
+    );
+  }
+
+  List<Widget> _buildSavedOverlays(BuildContext context, ChillItem chill) {
+    final metadata = chill.metadata;
+    if (metadata == null) return const [];
+
+    final rawTexts = metadata['textOverlays'];
+    final rawStickers = metadata['stickers'];
+    if (rawTexts is! List && rawStickers is! List) return const [];
+
+    final size = MediaQuery.of(context).size;
+    final widgets = <Widget>[];
+
+    if (rawStickers is List) {
+      for (final raw in rawStickers.whereType<Map<String, dynamic>>()) {
+        final sticker = StoryStickerItem.fromJson(raw);
+        widgets.add(
+          Positioned(
+            left: (sticker.offset.dx * size.width).clamp(20.0, size.width - 20),
+            top:
+                (sticker.offset.dy * size.height).clamp(40.0, size.height - 40),
+            child: IgnorePointer(
+              child: FractionalTranslation(
+                translation: const Offset(-0.5, -0.5),
+                child: Transform(
+                  alignment: Alignment.center,
+                  transform: Matrix4.diagonal3Values(
+                    sticker.scale,
+                    sticker.scale,
+                    1,
+                  )..rotateZ(sticker.rotation),
+                  child: ChillStickerBadgeWidget(sticker: sticker),
+                ),
+              ),
+            ),
+          ),
+        );
+      }
+    }
+
+    if (rawTexts is List) {
+      for (final raw in rawTexts.whereType<Map<String, dynamic>>()) {
+        final overlay = ChillTextOverlay.fromJson(raw);
+        if (overlay.text.isEmpty) continue;
+        widgets.add(
+          Positioned(
+            left: (overlay.offset.dx * size.width).clamp(20.0, size.width - 20),
+            top:
+                (overlay.offset.dy * size.height).clamp(40.0, size.height - 40),
+            child: IgnorePointer(
+              child: FractionalTranslation(
+                translation: const Offset(-0.5, -0.5),
+                child: Transform(
+                  alignment: Alignment.center,
+                  transform: Matrix4.diagonal3Values(
+                    overlay.scale,
+                    overlay.scale,
+                    1,
+                  )..rotateZ(overlay.rotation),
+                  child: ChillTextOverlayWidget(overlay: overlay),
+                ),
+              ),
+            ),
+          ),
+        );
+      }
+    }
+
+    return widgets;
   }
 
   Widget _buildActionButton({

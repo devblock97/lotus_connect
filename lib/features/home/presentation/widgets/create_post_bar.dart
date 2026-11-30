@@ -2,7 +2,9 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:lotus_connect/app/theme/app_color.dart';
 import 'package:lotus_connect/app/theme/app_size.dart';
+import 'package:lotus_connect/features/chill/presentation/view/create_chill_screen.dart';
 import 'package:lotus_connect/features/home/presentation/view/create_post_screen.dart';
 import 'package:lotus_connect/features/settings/application/settings_notifier.dart';
 import 'package:lotus_connect/l10n/app_localizations.dart';
@@ -157,30 +159,47 @@ class CreatePostBar extends ConsumerWidget {
             mainAxisAlignment: MainAxisAlignment.spaceAround,
             children: [
               // Photo
-              _QuickActionButton(
-                icon: Icons.photo_library_rounded,
-                iconColor: const Color(0xFF4CAF50),
-                label: loc?.photo ?? 'Photo',
-                textColor: primaryTextColor,
-                onTap: () => _pickGallery(context),
+              Flexible(
+                child: _QuickActionButton(
+                  icon: Icons.photo_library_rounded,
+                  iconColor: const Color(0xFF4CAF50),
+                  label: loc?.photo ?? 'Photo',
+                  textColor: primaryTextColor,
+                  onTap: () => _pickGallery(context),
+                ),
               ),
 
               // Camera
-              _QuickActionButton(
-                icon: Icons.camera_alt_rounded,
-                iconColor: const Color(0xFF2196F3),
-                label: loc?.camera ?? 'Camera',
-                textColor: primaryTextColor,
-                onTap: () => _pickCamera(context),
+              Flexible(
+                child: _QuickActionButton(
+                  icon: Icons.camera_alt_rounded,
+                  iconColor: const Color(0xFF2196F3),
+                  label: loc?.camera ?? 'Camera',
+                  textColor: primaryTextColor,
+                  onTap: () => _pickCamera(context),
+                ),
+              ),
+
+              // Chill (Facebook Reels-style quick create)
+              Flexible(
+                child: _QuickActionButton(
+                  icon: Icons.video_call_rounded,
+                  iconColor: AppColor.livePink.of(context),
+                  label: loc?.chillTabQuickAction ?? 'Chill',
+                  textColor: primaryTextColor,
+                  onTap: () => CreateChillScreen.open(context),
+                ),
               ),
 
               // Feeling
-              _QuickActionButton(
-                icon: Icons.emoji_emotions_rounded,
-                iconColor: const Color(0xFFFFB300),
-                label: loc?.feeling ?? 'Feeling',
-                textColor: primaryTextColor,
-                onTap: () => _openCreatePost(context),
+              Flexible(
+                child: _QuickActionButton(
+                  icon: Icons.emoji_emotions_rounded,
+                  iconColor: const Color(0xFFFFB300),
+                  label: loc?.feeling ?? 'Feeling',
+                  textColor: primaryTextColor,
+                  onTap: () => _openCreatePost(context),
+                ),
               ),
             ],
           ),
@@ -211,17 +230,25 @@ class _QuickActionButton extends StatelessWidget {
       onTap: onTap,
       borderRadius: AppRadius.sm,
       child: Padding(
-        padding: AppPadding.chip,
+        padding: const EdgeInsets.symmetric(
+          horizontal: AppSize.sm,
+          vertical: AppSize.chipVertical,
+        ),
         child: Row(
+          mainAxisSize: MainAxisSize.min,
           children: [
             Icon(icon, color: iconColor, size: AppSize.iconSm),
             AppGap.hXs,
-            Text(
-              label,
-              style: TextStyle(
-                fontSize: 13,
-                fontWeight: FontWeight.w600,
-                color: textColor.withValues(alpha: 0.8),
+            Flexible(
+              child: Text(
+                label,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(
+                  fontSize: 13,
+                  fontWeight: FontWeight.w600,
+                  color: textColor.withValues(alpha: 0.8),
+                ),
               ),
             ),
           ],

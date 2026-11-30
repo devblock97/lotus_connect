@@ -1449,4 +1449,172 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get chillDeleteFailed => '删除 Chill 失败。';
+
+  @override
+  String get chillTabQuickAction => 'Chill';
+
+  @override
+  String get createChill => '创建 Chill';
+
+  @override
+  String get newChill => '新建 Chill';
+
+  @override
+  String get editChill => '编辑 Chill';
+
+  @override
+  String get chillCaptureHeadline => '创作短视频';
+
+  @override
+  String get chillCaptureSubtitle => '使用相机拍摄或从相册选择视频片段，像 Reels 一样编辑';
+
+  @override
+  String get chillRecordVideo => '录制视频';
+
+  @override
+  String chillRecordUpTo(int seconds) {
+    return '最长 $seconds 秒';
+  }
+
+  @override
+  String get chillGalleryUpload => '上传视频';
+
+  @override
+  String get chillDurationLabel => '时长';
+
+  @override
+  String get chillFlipCamera => '翻转';
+
+  @override
+  String get chillAudioTool => '音频';
+
+  @override
+  String get chillTextTool => '文字';
+
+  @override
+  String get chillEffectsTool => '特效';
+
+  @override
+  String get chillSpeedTool => '倍速';
+
+  @override
+  String get chillTrimTool => '裁剪';
+
+  @override
+  String get chillReplaceClip => '更换视频';
+
+  @override
+  String get chillNextStep => '下一步';
+
+  @override
+  String get chillOriginalAudio => '原声';
+
+  @override
+  String get chillMuteOriginalAudio => '静音原声';
+
+  @override
+  String get chillAudioSheetTitle => '添加音频';
+
+  @override
+  String get chillAudioSearchHint => '搜索音乐或氛围...';
+
+  @override
+  String get chillCustomAudioTitle => '自定义音频名称';
+
+  @override
+  String get chillCustomAudioArtist => '艺术家（可选）';
+
+  @override
+  String get chillApplyCustomAudio => '使用自定义音频';
+
+  @override
+  String get chillCuratedTracks => '精选音乐';
+
+  @override
+  String get chillTrimVideoTitle => '裁剪视频';
+
+  @override
+  String get chillEditCover => '编辑封面';
+
+  @override
+  String get chillSelectCoverTitle => '选择封面';
+
+  @override
+  String get chillSelectFrameHint => '拖动以从视频中选择封面帧';
+
+  @override
+  String get chillAddCoverFromGallery => '从相册选择';
+
+  @override
+  String get chillCaptionHint => '描述你的 Chill，添加 #话题标签...';
+
+  @override
+  String get chillAddTopicsTitle => '标签与话题';
+
+  @override
+  String get chillAddTagHint => '添加标签（如 travel）';
+
+  @override
+  String get chillSuggestedTopics => '推荐';
+
+  @override
+  String get chillAudienceTitle => '谁可以看到此 Chill？';
+
+  @override
+  String get chillLocationTitle => '添加位置';
+
+  @override
+  String get chillAllowComments => '允许评论';
+
+  @override
+  String get chillAllowCommentsSubtitle => '允许观众在此 Chill 下发表评论';
+
+  @override
+  String get chillAllowRemix => '允许混音';
+
+  @override
+  String get chillAllowRemixSubtitle => '允许他人使用你的视频创作混音 Chill';
+
+  @override
+  String get chillShareNow => '立即发布';
+
+  @override
+  String get chillSaveChanges => '保存更改';
+
+  @override
+  String get chillUploadingThumbnail => '正在上传封面图片...';
+
+  @override
+  String chillUploadingVideo(int percent) {
+    return '正在上传视频 ($percent%)...';
+  }
+
+  @override
+  String get chillPublishing => '正在发布你的 Chill...';
+
+  @override
+  String get chillUpdating => '正在更新你的 Chill...';
+
+  @override
+  String get chillSharedSuccess => 'Chill 发布成功！';
+
+  @override
+  String get chillUpdatedSuccess => 'Chill 更新成功！';
+
+  @override
+  String get chillShareFailed => '发布 Chill 失败，请重试。';
+
+  @override
+  String get chillDiscardTitle => '放弃此 Chill？';
+
+  @override
+  String get chillDiscardMessage => '如果现在退出，你的编辑内容和已选视频片段将会丢失。';
+
+  @override
+  String chillRemixingAuthor(String username) {
+    return '正在混音 @$username';
+  }
+
+  @override
+  String get chillRemixAction => '混音此 Chill';
 }

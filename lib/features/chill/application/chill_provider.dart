@@ -83,3 +83,24 @@ final chillNotifierProvider =
     updateChillUseCase: ref.watch(updateChillUseCaseProvider),
   );
 });
+
+final createChillNotifierProvider =
+    StateNotifierProvider.autoDispose<CreateChillNotifier, CreateChillState>(
+  (ref) {
+    return CreateChillNotifier(
+      uploadChillVideoUseCase: ref.watch(uploadChillVideoUseCaseProvider),
+      createChillUseCase: ref.watch(createChillUseCaseProvider),
+      updateChillUseCase: ref.watch(updateChillUseCaseProvider),
+      onChillCreated: (created) {
+        if (ref.exists(chillNotifierProvider)) {
+          ref.read(chillNotifierProvider.notifier).prependChill(created);
+        }
+      },
+      onChillUpdated: (updated) {
+        if (ref.exists(chillNotifierProvider)) {
+          ref.read(chillNotifierProvider.notifier).replaceChill(updated);
+        }
+      },
+    );
+  },
+);

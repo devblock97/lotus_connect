@@ -1480,4 +1480,176 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get chillDeleteFailed => 'Xóa Chill thất bại.';
+
+  @override
+  String get chillTabQuickAction => 'Chill';
+
+  @override
+  String get createChill => 'Tạo Chill';
+
+  @override
+  String get newChill => 'Chill mới';
+
+  @override
+  String get editChill => 'Chỉnh sửa Chill';
+
+  @override
+  String get chillCaptureHeadline => 'Tạo video ngắn';
+
+  @override
+  String get chillCaptureSubtitle =>
+      'Quay bằng máy ảnh hoặc chọn clip từ thư viện để chỉnh sửa như Reels';
+
+  @override
+  String get chillRecordVideo => 'Quay video';
+
+  @override
+  String chillRecordUpTo(int seconds) {
+    return 'Tối đa $seconds giây';
+  }
+
+  @override
+  String get chillGalleryUpload => 'Tải clip lên';
+
+  @override
+  String get chillDurationLabel => 'Thời lượng';
+
+  @override
+  String get chillFlipCamera => 'Đổi cam';
+
+  @override
+  String get chillAudioTool => 'Âm thanh';
+
+  @override
+  String get chillTextTool => 'Văn bản';
+
+  @override
+  String get chillEffectsTool => 'Hiệu ứng';
+
+  @override
+  String get chillSpeedTool => 'Tốc độ';
+
+  @override
+  String get chillTrimTool => 'Cắt clip';
+
+  @override
+  String get chillReplaceClip => 'Đổi clip';
+
+  @override
+  String get chillNextStep => 'Tiếp';
+
+  @override
+  String get chillOriginalAudio => 'Âm thanh gốc';
+
+  @override
+  String get chillMuteOriginalAudio => 'Tắt tiếng âm thanh gốc';
+
+  @override
+  String get chillAudioSheetTitle => 'Thêm âm thanh';
+
+  @override
+  String get chillAudioSearchHint => 'Tìm bản nhạc hoặc tâm trạng...';
+
+  @override
+  String get chillCustomAudioTitle => 'Tên âm thanh tùy chỉnh';
+
+  @override
+  String get chillCustomAudioArtist => 'Nghệ sĩ (tùy chọn)';
+
+  @override
+  String get chillApplyCustomAudio => 'Dùng âm thanh tùy chỉnh';
+
+  @override
+  String get chillCuratedTracks => 'Âm thanh nổi bật';
+
+  @override
+  String get chillTrimVideoTitle => 'Cắt đoạn video';
+
+  @override
+  String get chillEditCover => 'Sửa ảnh bìa';
+
+  @override
+  String get chillSelectCoverTitle => 'Chọn ảnh bìa';
+
+  @override
+  String get chillSelectFrameHint => 'Kéo để chọn khung hình từ video';
+
+  @override
+  String get chillAddCoverFromGallery => 'Chọn từ thư viện';
+
+  @override
+  String get chillCaptionHint => 'Mô tả Chill của bạn, thêm #hashtag...';
+
+  @override
+  String get chillAddTopicsTitle => 'Hashtag & Chủ đề';
+
+  @override
+  String get chillAddTagHint => 'Thêm thẻ (VD: dulich)';
+
+  @override
+  String get chillSuggestedTopics => 'Gợi ý';
+
+  @override
+  String get chillAudienceTitle => 'Ai có thể xem Chill này?';
+
+  @override
+  String get chillLocationTitle => 'Thêm vị trí';
+
+  @override
+  String get chillAllowComments => 'Cho phép bình luận';
+
+  @override
+  String get chillAllowCommentsSubtitle =>
+      'Cho phép người xem bình luận vào Chill này';
+
+  @override
+  String get chillAllowRemix => 'Cho phép phối lại';
+
+  @override
+  String get chillAllowRemixSubtitle =>
+      'Cho phép người khác tạo Chill phối lại từ video của bạn';
+
+  @override
+  String get chillShareNow => 'Chia sẻ ngay';
+
+  @override
+  String get chillSaveChanges => 'Lưu thay đổi';
+
+  @override
+  String get chillUploadingThumbnail => 'Đang tải ảnh bìa...';
+
+  @override
+  String chillUploadingVideo(int percent) {
+    return 'Đang tải video lên ($percent%)...';
+  }
+
+  @override
+  String get chillPublishing => 'Đang đăng Chill của bạn...';
+
+  @override
+  String get chillUpdating => 'Đang cập nhật Chill...';
+
+  @override
+  String get chillSharedSuccess => 'Đã chia sẻ Chill thành công!';
+
+  @override
+  String get chillUpdatedSuccess => 'Đã cập nhật Chill thành công!';
+
+  @override
+  String get chillShareFailed => 'Chia sẻ Chill thất bại. Vui lòng thử lại.';
+
+  @override
+  String get chillDiscardTitle => 'Hủy Chill?';
+
+  @override
+  String get chillDiscardMessage =>
+      'Nếu rời đi bây giờ, các chỉnh sửa và clip đã chọn sẽ bị mất.';
+
+  @override
+  String chillRemixingAuthor(String username) {
+    return 'Đang phối lại @$username';
+  }
+
+  @override
+  String get chillRemixAction => 'Phối lại Chill này';
 }
