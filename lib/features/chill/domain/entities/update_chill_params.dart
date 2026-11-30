@@ -27,7 +27,6 @@ class UpdateChillParams {
   final Map<String, dynamic>? metadata;
 
   Map<String, dynamic> toJson() => {
-        if (caption != null) 'caption': caption,
         if (caption != null) 'content': caption,
         if (thumbnailUrl != null) 'thumbnailUrl': thumbnailUrl,
         if (audioTitle != null) 'audioTitle': audioTitle,

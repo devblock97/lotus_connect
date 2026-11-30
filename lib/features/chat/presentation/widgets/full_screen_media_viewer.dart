@@ -220,7 +220,7 @@ class _FullScreenMediaViewerState extends State<FullScreenMediaViewer>
     }
     _pendingVideoInits.removeWhere((idx) => !keep.contains(idx));
 
-    // 2. Pause non-active pooled videos (unconditionally to avoid fast-swipe
+    // Pause non-active pooled videos (unconditionally to avoid fast-swipe
     //    race before platform isPlayingStateUpdate arrives)
     for (final mapEntry in _videoPool.entries) {
       if (mapEntry.key != activeIndex &&
@@ -230,10 +230,10 @@ class _FullScreenMediaViewerState extends State<FullScreenMediaViewer>
       }
     }
 
-    // 3. Warm image & video poster thumbnails around activeIndex
+    // Warm image & video poster thumbnails around activeIndex
     _precacheNearbyImages(activeIndex);
 
-    // 4. Prioritize active video first so pre-warming doesn't starve it
+    // Prioritize active video first so pre-warming doesn't starve it
     final activeMedia = widget.medias[activeIndex];
     if (isVideoMedia(activeMedia)) {
       final existing = _videoPool[activeIndex];

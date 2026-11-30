@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lotus_connect/features/auth/presentation/views/login_screen.dart';
 import 'package:lotus_connect/features/chat/presentation/views/conversation_list_view.dart';
+import 'package:lotus_connect/features/chill/presentation/view/create_chill_screen.dart';
 import 'package:lotus_connect/features/contacts/presentation/views/contacts_screen.dart';
 import 'package:lotus_connect/features/home/presentation/view/create_post_screen.dart';
 import 'package:lotus_connect/features/home/presentation/view/create_story_screen.dart';
@@ -27,6 +28,7 @@ class AppRouter {
   static const String chat = '/chats';
   static const String createPost = '/create-post';
   static const String createStory = '/create-story';
+  static const String createChill = '/create-chill';
   static const String livestreams = '/livestreams';
   static const String goLive = '/go-live';
 }
@@ -102,6 +104,11 @@ final routerProvider = Provider<GoRouter>((ref) {
         path: AppRouter.createStory,
         builder: (BuildContext context, GoRouterState state) =>
             const CreateStoryScreen(),
+      ),
+      GoRoute(
+        path: AppRouter.createChill,
+        builder: (BuildContext context, GoRouterState state) =>
+            const CreateChillScreen(),
       ),
       GoRoute(
         path: AppRouter.livestreams,

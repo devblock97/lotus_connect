@@ -61,5 +61,8 @@ abstract class ChillRepository {
   FutureResult<ChillItem> shareChill(String chillId);
 
   /// Uploads a raw video file from local filesystem to storage.
-  FutureResult<ChillUploadResult> uploadChillVideo(String filePath);
+  FutureResult<ChillUploadResult> uploadChillVideo(
+    String filePath, {
+    void Function(int sent, int total)? onSendProgress,
+  });
 }

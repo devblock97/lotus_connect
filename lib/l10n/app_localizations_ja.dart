@@ -1452,4 +1452,172 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get chillDeleteFailed => 'Chillの削除に失敗しました。';
+
+  @override
+  String get chillTabQuickAction => 'Chill';
+
+  @override
+  String get createChill => 'Chillを作成';
+
+  @override
+  String get newChill => '新規Chill';
+
+  @override
+  String get editChill => 'Chillを編集';
+
+  @override
+  String get chillCaptureHeadline => 'ショート動画を作成';
+
+  @override
+  String get chillCaptureSubtitle => 'カメラで録画するか、ギャラリーからクリップを選んでリールのように編集しましょう';
+
+  @override
+  String get chillRecordVideo => '動画を録画';
+
+  @override
+  String chillRecordUpTo(int seconds) {
+    return '最大$seconds秒';
+  }
+
+  @override
+  String get chillGalleryUpload => 'クリップをアップロード';
+
+  @override
+  String get chillDurationLabel => '長さ';
+
+  @override
+  String get chillFlipCamera => '反転';
+
+  @override
+  String get chillAudioTool => '音源';
+
+  @override
+  String get chillTextTool => 'テキスト';
+
+  @override
+  String get chillEffectsTool => 'エフェクト';
+
+  @override
+  String get chillSpeedTool => '速度';
+
+  @override
+  String get chillTrimTool => 'トリム';
+
+  @override
+  String get chillReplaceClip => 'クリップ変更';
+
+  @override
+  String get chillNextStep => '次へ';
+
+  @override
+  String get chillOriginalAudio => 'オリジナル音源';
+
+  @override
+  String get chillMuteOriginalAudio => '元の音声をミュート';
+
+  @override
+  String get chillAudioSheetTitle => '音源を追加';
+
+  @override
+  String get chillAudioSearchHint => '曲やムードを検索...';
+
+  @override
+  String get chillCustomAudioTitle => 'カスタム音源タイトル';
+
+  @override
+  String get chillCustomAudioArtist => 'アーティスト（任意）';
+
+  @override
+  String get chillApplyCustomAudio => 'カスタム音源を使用';
+
+  @override
+  String get chillCuratedTracks => 'おすすめの音源';
+
+  @override
+  String get chillTrimVideoTitle => 'クリップをトリム';
+
+  @override
+  String get chillEditCover => 'カバーを編集';
+
+  @override
+  String get chillSelectCoverTitle => 'カバーを選択';
+
+  @override
+  String get chillSelectFrameHint => 'ドラッグして動画からフレームを選択';
+
+  @override
+  String get chillAddCoverFromGallery => 'ギャラリーから追加';
+
+  @override
+  String get chillCaptionHint => 'Chillの説明を入力、#ハッシュタグを追加...';
+
+  @override
+  String get chillAddTopicsTitle => 'ハッシュタグ・トピック';
+
+  @override
+  String get chillAddTagHint => 'タグを追加（例: travel）';
+
+  @override
+  String get chillSuggestedTopics => 'おすすめ';
+
+  @override
+  String get chillAudienceTitle => 'このChillの公開範囲';
+
+  @override
+  String get chillLocationTitle => '場所を追加';
+
+  @override
+  String get chillAllowComments => 'コメントを許可';
+
+  @override
+  String get chillAllowCommentsSubtitle => '視聴者がこのChillにコメントできるようにする';
+
+  @override
+  String get chillAllowRemix => 'リミックスを許可';
+
+  @override
+  String get chillAllowRemixSubtitle => '他のユーザーがあなたの動画でリミックスChillを作成できるようにする';
+
+  @override
+  String get chillShareNow => '今すぐシェア';
+
+  @override
+  String get chillSaveChanges => '変更を保存';
+
+  @override
+  String get chillUploadingThumbnail => 'カバー画像をアップロード中...';
+
+  @override
+  String chillUploadingVideo(int percent) {
+    return '動画をアップロード中 ($percent%)...';
+  }
+
+  @override
+  String get chillPublishing => 'Chillを公開中...';
+
+  @override
+  String get chillUpdating => 'Chillを更新中...';
+
+  @override
+  String get chillSharedSuccess => 'Chillをシェアしました！';
+
+  @override
+  String get chillUpdatedSuccess => 'Chillを更新しました！';
+
+  @override
+  String get chillShareFailed => 'Chillのシェアに失敗しました。もう一度お試しください。';
+
+  @override
+  String get chillDiscardTitle => 'Chillを破棄しますか？';
+
+  @override
+  String get chillDiscardMessage => '今戻ると、編集内容と選択したクリップは失われます。';
+
+  @override
+  String chillRemixingAuthor(String username) {
+    return '@$username をリミックス中';
+  }
+
+  @override
+  String get chillRemixAction => 'このChillをリミックス';
 }

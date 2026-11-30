@@ -5,9 +5,13 @@ import 'package:lotus_connect/features/chill/domain/entities/chill_upload_result
 import 'package:lotus_connect/features/chill/domain/repositories/chill_repository.dart';
 
 class UploadChillVideoParams extends Equatable {
-  const UploadChillVideoParams({required this.filePath});
+  const UploadChillVideoParams({
+    required this.filePath,
+    this.onSendProgress,
+  });
 
   final String filePath;
+  final void Function(int sent, int total)? onSendProgress;
 
   @override
   List<Object?> get props => [filePath];
@@ -22,6 +26,9 @@ class UploadChillVideoUseCase
 
   @override
   FutureResult<ChillUploadResult> call(UploadChillVideoParams params) {
-    return _repository.uploadChillVideo(params.filePath);
+    return _repository.uploadChillVideo(
+      params.filePath,
+      onSendProgress: params.onSendProgress,
+    );
   }
 }

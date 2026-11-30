@@ -296,13 +296,13 @@ class VideoCacheProxyServer {
     final start = parsedRange?.start ?? 0;
     final requestedEnd = parsedRange?.end;
 
-    // 1. Range starts at or after chunkLen -> proxy directly to remote server
+    // Range starts at or after chunkLen -> proxy directly to remote server
     if (start >= chunkLen) {
       await _proxyToRemote(request, targetUrl);
       return;
     }
 
-    // 2. Entire video file fits inside chunk_0.bin
+    // Entire video file fits inside chunk_0.bin
     if (totalLength != null && chunkLen >= totalLength) {
       final effectiveEnd = (requestedEnd != null && requestedEnd < chunkLen)
           ? requestedEnd
@@ -326,7 +326,7 @@ class VideoCacheProxyServer {
       return;
     }
 
-    // 3. Requested byte range is completely within chunk_0.bin (e.g. 0-1 probe)
+    // Requested byte range is completely within chunk_0.bin (e.g. 0-1 probe)
     if (requestedEnd != null &&
         requestedEnd < chunkLen &&
         totalLength != null) {
@@ -346,7 +346,7 @@ class VideoCacheProxyServer {
       return;
     }
 
-    // 4. Request spans across chunk_0.bin and remote tail (start < chunkLen,
+    // Request spans across chunk_0.bin and remote tail (start < chunkLen,
     //    and end is open-ended or >= chunkLen).
     if (totalLength != null) {
       final effectiveEnd = (requestedEnd != null && requestedEnd < totalLength)
@@ -390,7 +390,7 @@ class VideoCacheProxyServer {
       return;
     }
 
-    // 5. Fallback when totalLength was not known during pre-cache:
+    // Fallback when totalLength was not known during pre-cache:
     //    If range is within chunk_0.bin, forward to remote or serve chunk.
     if (requestedEnd != null && requestedEnd < chunkLen) {
       await _proxyToRemote(request, targetUrl);

@@ -45,7 +45,6 @@ class CreateChillParams {
   Map<String, dynamic> toJson() => {
         'postType': 'chill',
         'videoUrl': videoUrl,
-        if (caption != null) 'caption': caption,
         if (caption != null) 'content': caption,
         if (thumbnailUrl != null) 'thumbnailUrl': thumbnailUrl,
         if (audioTitle != null || audio?.title != null)

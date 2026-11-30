@@ -1176,5 +1176,236 @@
   "chillDeleteFailed": "Failed to delete Chill.",
   "@chillDeleteFailed": {
     "description": "Snackbar message shown when deleting a Chill fails"
+  },
+  "chillTabQuickAction": "Chill",
+  "@chillTabQuickAction": {
+    "description": "Quick action button label in Home feed bar to create a Chill reel"
+  },
+  "createChill": "Create Chill",
+  "@createChill": {
+    "description": "Screen title and button label to create a new Chill reel"
+  },
+  "newChill": "New Chill",
+  "@newChill": {
+    "description": "Header title on the publish details step when creating a Chill"
+  },
+  "editChill": "Edit Chill",
+  "@editChill": {
+    "description": "Header title when editing an existing Chill reel"
+  },
+  "chillCaptureHeadline": "Create a short video",
+  "@chillCaptureHeadline": {
+    "description": "Main heading on the Create Chill capture step"
+  },
+  "chillCaptureSubtitle": "Record with camera or pick a clip from your gallery to edit like Reels",
+  "@chillCaptureSubtitle": {
+    "description": "Subtitle on the Create Chill capture step"
+  },
+  "chillRecordVideo": "Record video",
+  "@chillRecordVideo": {
+    "description": "Primary action label to record a video for a Chill"
+  },
+  "chillRecordUpTo": "Up to {seconds}s",
+  "@chillRecordUpTo": {
+    "description": "Subtitle showing the maximum recording length in seconds",
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "chillGalleryUpload": "Upload clip",
+  "@chillGalleryUpload": {
+    "description": "Action label to pick an existing video clip from gallery"
+  },
+  "chillDurationLabel": "Length",
+  "@chillDurationLabel": {
+    "description": "Side rail label for selecting maximum recording length"
+  },
+  "chillFlipCamera": "Flip",
+  "@chillFlipCamera": {
+    "description": "Side rail label to switch between front and rear camera"
+  },
+  "chillAudioTool": "Audio",
+  "@chillAudioTool": {
+    "description": "Tool label for audio selection in Chill editor"
+  },
+  "chillTextTool": "Text",
+  "@chillTextTool": {
+    "description": "Tool label for text overlay in Chill editor"
+  },
+  "chillEffectsTool": "Effects",
+  "@chillEffectsTool": {
+    "description": "Tool label for color filters and effects in Chill editor"
+  },
+  "chillSpeedTool": "Speed",
+  "@chillSpeedTool": {
+    "description": "Tool label for playback speed adjustment in Chill editor"
+  },
+  "chillTrimTool": "Trim",
+  "@chillTrimTool": {
+    "description": "Tool label for trimming video clip in Chill editor"
+  },
+  "chillReplaceClip": "Replace clip",
+  "@chillReplaceClip": {
+    "description": "Button label to pick or record a different video clip"
+  },
+  "chillNextStep": "Next",
+  "@chillNextStep": {
+    "description": "Primary button label advancing from Edit Studio to Share Details"
+  },
+  "chillOriginalAudio": "Original Audio",
+  "@chillOriginalAudio": {
+    "description": "Default audio label when using the video's original sound"
+  },
+  "chillMuteOriginalAudio": "Mute original audio",
+  "@chillMuteOriginalAudio": {
+    "description": "Toggle label to mute the original video audio track"
+  },
+  "chillAudioSheetTitle": "Add audio",
+  "@chillAudioSheetTitle": {
+    "description": "Bottom sheet title for picking or customizing Chill audio"
+  },
+  "chillAudioSearchHint": "Search tracks or moods...",
+  "@chillAudioSearchHint": {
+    "description": "Search input placeholder in the Chill audio picker sheet"
+  },
+  "chillCustomAudioTitle": "Custom audio title",
+  "@chillCustomAudioTitle": {
+    "description": "Input placeholder for entering a custom audio title"
+  },
+  "chillCustomAudioArtist": "Artist (optional)",
+  "@chillCustomAudioArtist": {
+    "description": "Input placeholder for entering a custom audio artist name"
+  },
+  "chillApplyCustomAudio": "Use custom audio",
+  "@chillApplyCustomAudio": {
+    "description": "Button label to apply a custom audio title and artist"
+  },
+  "chillCuratedTracks": "Featured sounds",
+  "@chillCuratedTracks": {
+    "description": "Section title for curated background tracks in Chill audio sheet"
+  },
+  "chillTrimVideoTitle": "Trim clip",
+  "@chillTrimVideoTitle": {
+    "description": "Header label in the inline video trim panel"
+  },
+  "chillEditCover": "Edit cover",
+  "@chillEditCover": {
+    "description": "Overlay label on video thumbnail preview to customize cover"
+  },
+  "chillSelectCoverTitle": "Select cover",
+  "@chillSelectCoverTitle": {
+    "description": "Bottom sheet title for choosing a Chill cover frame or image"
+  },
+  "chillSelectFrameHint": "Drag to pick a frame from your video",
+  "@chillSelectFrameHint": {
+    "description": "Helper label above the frame scrubber in cover selector sheet"
+  },
+  "chillAddCoverFromGallery": "Add from gallery",
+  "@chillAddCoverFromGallery": {
+    "description": "Button label to choose a custom cover photo from device gallery"
+  },
+  "chillCaptionHint": "Describe your Chill, add #hashtags...",
+  "@chillCaptionHint": {
+    "description": "Caption text field placeholder on the Chill share screen"
+  },
+  "chillAddTopicsTitle": "Hashtags & Topics",
+  "@chillAddTopicsTitle": {
+    "description": "Section label for Chill hashtags and topic chips"
+  },
+  "chillAddTagHint": "Add a tag (e.g. travel)",
+  "@chillAddTagHint": {
+    "description": "Placeholder for adding a custom hashtag chip"
+  },
+  "chillSuggestedTopics": "Suggested",
+  "@chillSuggestedTopics": {
+    "description": "Label above suggested hashtag chips"
+  },
+  "chillAudienceTitle": "Who can see this Chill?",
+  "@chillAudienceTitle": {
+    "description": "Setting row label for selecting Chill audience visibility"
+  },
+  "chillLocationTitle": "Add location",
+  "@chillLocationTitle": {
+    "description": "Setting row label for tagging a location on a Chill"
+  },
+  "chillAllowComments": "Allow comments",
+  "@chillAllowComments": {
+    "description": "Switch label controlling whether viewers can comment"
+  },
+  "chillAllowCommentsSubtitle": "Let viewers leave comments on this Chill",
+  "@chillAllowCommentsSubtitle": {
+    "description": "Subtitle explaining the allow comments toggle"
+  },
+  "chillAllowRemix": "Allow remixing",
+  "@chillAllowRemix": {
+    "description": "Switch label controlling whether others can remix this Chill"
+  },
+  "chillAllowRemixSubtitle": "Let others create remix Chills using your video",
+  "@chillAllowRemixSubtitle": {
+    "description": "Subtitle explaining the allow remix toggle"
+  },
+  "chillShareNow": "Share Now",
+  "@chillShareNow": {
+    "description": "Primary CTA button label to publish a new Chill"
+  },
+  "chillSaveChanges": "Save Changes",
+  "@chillSaveChanges": {
+    "description": "Primary CTA button label when saving edits to an existing Chill"
+  },
+  "chillUploadingThumbnail": "Uploading cover image...",
+  "@chillUploadingThumbnail": {
+    "description": "Progress label while uploading custom Chill cover image"
+  },
+  "chillUploadingVideo": "Uploading video ({percent}%)...",
+  "@chillUploadingVideo": {
+    "description": "Progress label while uploading Chill video with percentage",
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "chillPublishing": "Publishing your Chill...",
+  "@chillPublishing": {
+    "description": "Progress label while creating Chill record on server"
+  },
+  "chillUpdating": "Updating your Chill...",
+  "@chillUpdating": {
+    "description": "Progress label while updating an existing Chill on server"
+  },
+  "chillSharedSuccess": "Chill shared successfully!",
+  "@chillSharedSuccess": {
+    "description": "Snackbar message when a Chill is published successfully"
+  },
+  "chillUpdatedSuccess": "Chill updated successfully!",
+  "@chillUpdatedSuccess": {
+    "description": "Snackbar message when a Chill is updated successfully"
+  },
+  "chillShareFailed": "Failed to share Chill. Please try again.",
+  "@chillShareFailed": {
+    "description": "Error fallback message when publishing a Chill fails"
+  },
+  "chillDiscardTitle": "Discard Chill?",
+  "@chillDiscardTitle": {
+    "description": "Dialog title confirming discarding an unsaved Chill draft"
+  },
+  "chillDiscardMessage": "If you leave now, your edits and selected clip will be lost.",
+  "@chillDiscardMessage": {
+    "description": "Dialog message confirming discarding an unsaved Chill draft"
+  },
+  "chillRemixingAuthor": "Remixing @{username}",
+  "@chillRemixingAuthor": {
+    "description": "Banner label shown when creating a remix of another user's Chill",
+    "placeholders": {
+      "username": {
+        "type": "String"
+      }
+    }
+  },
+  "chillRemixAction": "Remix this Chill",
+  "@chillRemixAction": {
+    "description": "Action label to create a remix Chill from an existing Chill"
   }
 }

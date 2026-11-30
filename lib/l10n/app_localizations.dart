@@ -2831,6 +2831,330 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Failed to delete Chill.'**
   String get chillDeleteFailed;
+
+  /// Quick action button label in Home feed bar to create a Chill reel
+  ///
+  /// In en, this message translates to:
+  /// **'Chill'**
+  String get chillTabQuickAction;
+
+  /// Screen title and button label to create a new Chill reel
+  ///
+  /// In en, this message translates to:
+  /// **'Create Chill'**
+  String get createChill;
+
+  /// Header title on the publish details step when creating a Chill
+  ///
+  /// In en, this message translates to:
+  /// **'New Chill'**
+  String get newChill;
+
+  /// Header title when editing an existing Chill reel
+  ///
+  /// In en, this message translates to:
+  /// **'Edit Chill'**
+  String get editChill;
+
+  /// Main heading on the Create Chill capture step
+  ///
+  /// In en, this message translates to:
+  /// **'Create a short video'**
+  String get chillCaptureHeadline;
+
+  /// Subtitle on the Create Chill capture step
+  ///
+  /// In en, this message translates to:
+  /// **'Record with camera or pick a clip from your gallery to edit like Reels'**
+  String get chillCaptureSubtitle;
+
+  /// Primary action label to record a video for a Chill
+  ///
+  /// In en, this message translates to:
+  /// **'Record video'**
+  String get chillRecordVideo;
+
+  /// Subtitle showing the maximum recording length in seconds
+  ///
+  /// In en, this message translates to:
+  /// **'Up to {seconds}s'**
+  String chillRecordUpTo(int seconds);
+
+  /// Action label to pick an existing video clip from gallery
+  ///
+  /// In en, this message translates to:
+  /// **'Upload clip'**
+  String get chillGalleryUpload;
+
+  /// Side rail label for selecting maximum recording length
+  ///
+  /// In en, this message translates to:
+  /// **'Length'**
+  String get chillDurationLabel;
+
+  /// Side rail label to switch between front and rear camera
+  ///
+  /// In en, this message translates to:
+  /// **'Flip'**
+  String get chillFlipCamera;
+
+  /// Tool label for audio selection in Chill editor
+  ///
+  /// In en, this message translates to:
+  /// **'Audio'**
+  String get chillAudioTool;
+
+  /// Tool label for text overlay in Chill editor
+  ///
+  /// In en, this message translates to:
+  /// **'Text'**
+  String get chillTextTool;
+
+  /// Tool label for color filters and effects in Chill editor
+  ///
+  /// In en, this message translates to:
+  /// **'Effects'**
+  String get chillEffectsTool;
+
+  /// Tool label for playback speed adjustment in Chill editor
+  ///
+  /// In en, this message translates to:
+  /// **'Speed'**
+  String get chillSpeedTool;
+
+  /// Tool label for trimming video clip in Chill editor
+  ///
+  /// In en, this message translates to:
+  /// **'Trim'**
+  String get chillTrimTool;
+
+  /// Button label to pick or record a different video clip
+  ///
+  /// In en, this message translates to:
+  /// **'Replace clip'**
+  String get chillReplaceClip;
+
+  /// Primary button label advancing from Edit Studio to Share Details
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get chillNextStep;
+
+  /// Default audio label when using the video's original sound
+  ///
+  /// In en, this message translates to:
+  /// **'Original Audio'**
+  String get chillOriginalAudio;
+
+  /// Toggle label to mute the original video audio track
+  ///
+  /// In en, this message translates to:
+  /// **'Mute original audio'**
+  String get chillMuteOriginalAudio;
+
+  /// Bottom sheet title for picking or customizing Chill audio
+  ///
+  /// In en, this message translates to:
+  /// **'Add audio'**
+  String get chillAudioSheetTitle;
+
+  /// Search input placeholder in the Chill audio picker sheet
+  ///
+  /// In en, this message translates to:
+  /// **'Search tracks or moods...'**
+  String get chillAudioSearchHint;
+
+  /// Input placeholder for entering a custom audio title
+  ///
+  /// In en, this message translates to:
+  /// **'Custom audio title'**
+  String get chillCustomAudioTitle;
+
+  /// Input placeholder for entering a custom audio artist name
+  ///
+  /// In en, this message translates to:
+  /// **'Artist (optional)'**
+  String get chillCustomAudioArtist;
+
+  /// Button label to apply a custom audio title and artist
+  ///
+  /// In en, this message translates to:
+  /// **'Use custom audio'**
+  String get chillApplyCustomAudio;
+
+  /// Section title for curated background tracks in Chill audio sheet
+  ///
+  /// In en, this message translates to:
+  /// **'Featured sounds'**
+  String get chillCuratedTracks;
+
+  /// Header label in the inline video trim panel
+  ///
+  /// In en, this message translates to:
+  /// **'Trim clip'**
+  String get chillTrimVideoTitle;
+
+  /// Overlay label on video thumbnail preview to customize cover
+  ///
+  /// In en, this message translates to:
+  /// **'Edit cover'**
+  String get chillEditCover;
+
+  /// Bottom sheet title for choosing a Chill cover frame or image
+  ///
+  /// In en, this message translates to:
+  /// **'Select cover'**
+  String get chillSelectCoverTitle;
+
+  /// Helper label above the frame scrubber in cover selector sheet
+  ///
+  /// In en, this message translates to:
+  /// **'Drag to pick a frame from your video'**
+  String get chillSelectFrameHint;
+
+  /// Button label to choose a custom cover photo from device gallery
+  ///
+  /// In en, this message translates to:
+  /// **'Add from gallery'**
+  String get chillAddCoverFromGallery;
+
+  /// Caption text field placeholder on the Chill share screen
+  ///
+  /// In en, this message translates to:
+  /// **'Describe your Chill, add #hashtags...'**
+  String get chillCaptionHint;
+
+  /// Section label for Chill hashtags and topic chips
+  ///
+  /// In en, this message translates to:
+  /// **'Hashtags & Topics'**
+  String get chillAddTopicsTitle;
+
+  /// Placeholder for adding a custom hashtag chip
+  ///
+  /// In en, this message translates to:
+  /// **'Add a tag (e.g. travel)'**
+  String get chillAddTagHint;
+
+  /// Label above suggested hashtag chips
+  ///
+  /// In en, this message translates to:
+  /// **'Suggested'**
+  String get chillSuggestedTopics;
+
+  /// Setting row label for selecting Chill audience visibility
+  ///
+  /// In en, this message translates to:
+  /// **'Who can see this Chill?'**
+  String get chillAudienceTitle;
+
+  /// Setting row label for tagging a location on a Chill
+  ///
+  /// In en, this message translates to:
+  /// **'Add location'**
+  String get chillLocationTitle;
+
+  /// Switch label controlling whether viewers can comment
+  ///
+  /// In en, this message translates to:
+  /// **'Allow comments'**
+  String get chillAllowComments;
+
+  /// Subtitle explaining the allow comments toggle
+  ///
+  /// In en, this message translates to:
+  /// **'Let viewers leave comments on this Chill'**
+  String get chillAllowCommentsSubtitle;
+
+  /// Switch label controlling whether others can remix this Chill
+  ///
+  /// In en, this message translates to:
+  /// **'Allow remixing'**
+  String get chillAllowRemix;
+
+  /// Subtitle explaining the allow remix toggle
+  ///
+  /// In en, this message translates to:
+  /// **'Let others create remix Chills using your video'**
+  String get chillAllowRemixSubtitle;
+
+  /// Primary CTA button label to publish a new Chill
+  ///
+  /// In en, this message translates to:
+  /// **'Share Now'**
+  String get chillShareNow;
+
+  /// Primary CTA button label when saving edits to an existing Chill
+  ///
+  /// In en, this message translates to:
+  /// **'Save Changes'**
+  String get chillSaveChanges;
+
+  /// Progress label while uploading custom Chill cover image
+  ///
+  /// In en, this message translates to:
+  /// **'Uploading cover image...'**
+  String get chillUploadingThumbnail;
+
+  /// Progress label while uploading Chill video with percentage
+  ///
+  /// In en, this message translates to:
+  /// **'Uploading video ({percent}%)...'**
+  String chillUploadingVideo(int percent);
+
+  /// Progress label while creating Chill record on server
+  ///
+  /// In en, this message translates to:
+  /// **'Publishing your Chill...'**
+  String get chillPublishing;
+
+  /// Progress label while updating an existing Chill on server
+  ///
+  /// In en, this message translates to:
+  /// **'Updating your Chill...'**
+  String get chillUpdating;
+
+  /// Snackbar message when a Chill is published successfully
+  ///
+  /// In en, this message translates to:
+  /// **'Chill shared successfully!'**
+  String get chillSharedSuccess;
+
+  /// Snackbar message when a Chill is updated successfully
+  ///
+  /// In en, this message translates to:
+  /// **'Chill updated successfully!'**
+  String get chillUpdatedSuccess;
+
+  /// Error fallback message when publishing a Chill fails
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to share Chill. Please try again.'**
+  String get chillShareFailed;
+
+  /// Dialog title confirming discarding an unsaved Chill draft
+  ///
+  /// In en, this message translates to:
+  /// **'Discard Chill?'**
+  String get chillDiscardTitle;
+
+  /// Dialog message confirming discarding an unsaved Chill draft
+  ///
+  /// In en, this message translates to:
+  /// **'If you leave now, your edits and selected clip will be lost.'**
+  String get chillDiscardMessage;
+
+  /// Banner label shown when creating a remix of another user's Chill
+  ///
+  /// In en, this message translates to:
+  /// **'Remixing @{username}'**
+  String chillRemixingAuthor(String username);
+
+  /// Action label to create a remix Chill from an existing Chill
+  ///
+  /// In en, this message translates to:
+  /// **'Remix this Chill'**
+  String get chillRemixAction;
 }
 
 class _AppLocalizationsDelegate

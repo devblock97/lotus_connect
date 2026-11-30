@@ -198,9 +198,15 @@ class ChillRepositoryImpl implements ChillRepository {
   }
 
   @override
-  FutureResult<ChillUploadResult> uploadChillVideo(String filePath) async {
+  FutureResult<ChillUploadResult> uploadChillVideo(
+    String filePath, {
+    void Function(int sent, int total)? onSendProgress,
+  }) async {
     try {
-      final result = await _remoteDataSource.uploadChillVideo(filePath);
+      final result = await _remoteDataSource.uploadChillVideo(
+        filePath,
+        onSendProgress: onSendProgress,
+      );
       return Right(result);
     } on Object catch (e) {
       return Left(_handleException(e, 'uploadChillVideo'));
