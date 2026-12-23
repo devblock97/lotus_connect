@@ -131,30 +131,176 @@ class AppTheme {
     final scheme = colorSchemeFor(mode);
     final baseTextTheme = mode == AppThemeMode.sepia
         ? GoogleFonts.robotoTextTheme()
-        : GoogleFonts.interTextTheme();
+        : GoogleFonts.plusJakartaSansTextTheme();
     final textColor = mode == AppThemeMode.dark
         ? AppColor.textPrimary.byMode(mode)
         : scheme.onSurface;
+    final scaffoldBg = AppColor.background.byMode(mode);
+    final cardBg = AppColor.cardSurface.byMode(mode);
+    final sheetBg = AppColor.surfaceSheet.byMode(mode);
+    final inputFill = AppColor.surfaceContainerHighest.byMode(mode);
 
     return ThemeData(
       useMaterial3: true,
       brightness: scheme.brightness,
       colorScheme: scheme,
-      scaffoldBackgroundColor: scheme.surface,
+      scaffoldBackgroundColor: scaffoldBg,
+      cardColor: cardBg,
+      dividerColor: scheme.outlineVariant,
       appBarTheme: AppBarTheme(
-        backgroundColor: scheme.surface,
+        backgroundColor: scaffoldBg,
         foregroundColor: scheme.onSurface,
         elevation: AppSize.elevationNone,
+        scrolledUnderElevation: AppSize.elevationNone,
         titleTextStyle: TextStyle(
           fontSize: 20,
-          fontWeight: FontWeight.w600,
+          fontWeight: FontWeight.w700,
           color: scheme.onSurface,
         ),
         centerTitle: false,
       ),
       cardTheme: CardThemeData(
-        color: scheme.surface,
-        elevation: AppSize.elevationXs,
+        color: cardBg,
+        elevation: AppSize.elevationNone,
+        surfaceTintColor: Colors.transparent,
+        shape: RoundedRectangleBorder(
+          borderRadius: AppRadius.card,
+          side: BorderSide(
+            color: scheme.outlineVariant,
+            width: AppSize.borderHairline,
+          ),
+        ),
+      ),
+      filledButtonTheme: FilledButtonThemeData(
+        style: FilledButton.styleFrom(
+          backgroundColor: scheme.primary,
+          foregroundColor: scheme.onPrimary,
+          elevation: AppSize.elevationNone,
+          shape: const StadiumBorder(),
+          padding: AppPadding.button,
+          textStyle: const TextStyle(
+            fontSize: 15,
+            fontWeight: FontWeight.w600,
+          ),
+        ),
+      ),
+      elevatedButtonTheme: ElevatedButtonThemeData(
+        style: ElevatedButton.styleFrom(
+          backgroundColor: scheme.primary,
+          foregroundColor: scheme.onPrimary,
+          elevation: AppSize.elevationNone,
+          shape: const StadiumBorder(),
+          padding: AppPadding.button,
+          textStyle: const TextStyle(
+            fontSize: 15,
+            fontWeight: FontWeight.w600,
+          ),
+        ),
+      ),
+      outlinedButtonTheme: OutlinedButtonThemeData(
+        style: OutlinedButton.styleFrom(
+          foregroundColor: scheme.primary,
+          side: BorderSide(color: scheme.outlineVariant),
+          shape: const StadiumBorder(),
+          padding: AppPadding.button,
+          textStyle: const TextStyle(
+            fontSize: 15,
+            fontWeight: FontWeight.w600,
+          ),
+        ),
+      ),
+      textButtonTheme: TextButtonThemeData(
+        style: TextButton.styleFrom(
+          foregroundColor: scheme.primary,
+          shape: const StadiumBorder(),
+          textStyle: const TextStyle(
+            fontSize: 14,
+            fontWeight: FontWeight.w600,
+          ),
+        ),
+      ),
+      chipTheme: ChipThemeData(
+        backgroundColor: inputFill,
+        selectedColor: scheme.primary,
+        checkmarkColor: scheme.onPrimary,
+        labelStyle: TextStyle(
+          fontSize: 13,
+          fontWeight: FontWeight.w500,
+          color: scheme.onSurface,
+        ),
+        secondaryLabelStyle: TextStyle(
+          fontSize: 13,
+          fontWeight: FontWeight.w600,
+          color: scheme.onPrimary,
+        ),
+        side: BorderSide.none,
+        shape: const StadiumBorder(),
+        padding: AppPadding.chip,
+      ),
+      inputDecorationTheme: InputDecorationTheme(
+        filled: true,
+        fillColor: inputFill,
+        contentPadding: AppPadding.input,
+        border: const OutlineInputBorder(
+          borderRadius: AppRadius.lg,
+          borderSide: BorderSide.none,
+        ),
+        enabledBorder: const OutlineInputBorder(
+          borderRadius: AppRadius.lg,
+          borderSide: BorderSide.none,
+        ),
+        focusedBorder: OutlineInputBorder(
+          borderRadius: AppRadius.lg,
+          borderSide: BorderSide(
+            color: scheme.primary,
+            width: AppSize.borderMedium,
+          ),
+        ),
+        errorBorder: OutlineInputBorder(
+          borderRadius: AppRadius.lg,
+          borderSide: BorderSide(color: scheme.error),
+        ),
+      ),
+      navigationBarTheme: NavigationBarThemeData(
+        backgroundColor: sheetBg,
+        elevation: AppSize.elevationNone,
+        surfaceTintColor: Colors.transparent,
+        indicatorColor: scheme.primaryContainer,
+        indicatorShape: const StadiumBorder(),
+        iconTheme: WidgetStateProperty.resolveWith((states) {
+          if (states.contains(WidgetState.selected)) {
+            return IconThemeData(color: scheme.primary);
+          }
+          return IconThemeData(color: scheme.onSurfaceVariant);
+        }),
+        labelTextStyle: WidgetStateProperty.resolveWith((states) {
+          if (states.contains(WidgetState.selected)) {
+            return TextStyle(
+              fontSize: 12,
+              fontWeight: FontWeight.w600,
+              color: scheme.primary,
+            );
+          }
+          return TextStyle(
+            fontSize: 12,
+            fontWeight: FontWeight.w500,
+            color: scheme.onSurfaceVariant,
+          );
+        }),
+      ),
+      bottomSheetTheme: BottomSheetThemeData(
+        backgroundColor: sheetBg,
+        surfaceTintColor: Colors.transparent,
+        shape: const RoundedRectangleBorder(
+          borderRadius: AppRadius.bottomSheetTop,
+        ),
+      ),
+      dialogTheme: DialogThemeData(
+        backgroundColor: sheetBg,
+        surfaceTintColor: Colors.transparent,
+        shape: const RoundedRectangleBorder(
+          borderRadius: AppRadius.dialog,
+        ),
       ),
       dividerTheme: DividerThemeData(
         color: scheme.outlineVariant,

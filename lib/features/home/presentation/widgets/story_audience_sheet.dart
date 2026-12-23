@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:lotus_connect/app/theme/app_color.dart';
 import 'package:lotus_connect/app/theme/app_size.dart';
 import 'package:lotus_connect/l10n/app_localizations.dart';
 
@@ -21,11 +22,10 @@ class StoryAudienceSheet extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final isDark = theme.brightness == Brightness.dark;
     final loc = AppLocalizations.of(context);
 
     return Material(
-      color: isDark ? const Color(0xFF1E1E24) : Colors.white,
+      color: AppColor.surfaceSheet.of(context),
       borderRadius: AppRadius.bottomSheetTop,
       child: SafeArea(
         top: false,

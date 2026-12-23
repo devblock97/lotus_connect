@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:lotus_connect/app/theme/app_color.dart';
 import 'package:lotus_connect/app/theme/app_size.dart';
 import 'package:lotus_connect/core/utils/media_url_normalizer.dart';
 import 'package:lotus_connect/features/chat/presentation/views/conversation_list_view.dart';
@@ -141,8 +142,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
       },
     );
     final theme = Theme.of(context);
-    final isDark = theme.brightness == Brightness.dark;
-    final primaryTextColor = isDark ? Colors.white : Colors.black87;
+    final primaryTextColor = theme.colorScheme.onSurface;
     final feedState = ref.watch(feedNotifierProvider);
     final notifier = ref.read(feedNotifierProvider.notifier);
     final settings = ref.watch(settingsNotifierProvider).settings;
@@ -166,9 +166,9 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
         ),
         actions: [
           IconButton(
-            icon: const Icon(
+            icon: Icon(
               Icons.sensors,
-              color: Color(0xFFFF0844),
+              color: AppColor.livePink.of(context),
               size: AppSize.iconMd,
             ),
             splashRadius: AppSize.iconSm,

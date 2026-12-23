@@ -5,6 +5,7 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:lotus_connect/app/theme/app_color.dart';
 import 'package:lotus_connect/app/theme/app_size.dart';
 import 'package:lotus_connect/features/home/domain/entities/post_author.dart';
 import 'package:lotus_connect/features/home/presentation/models/comment_ui_model.dart';
@@ -886,10 +887,8 @@ class _CommentBubbleState extends State<_CommentBubble> {
     final theme = Theme.of(context);
     final loc = AppLocalizations.of(context);
     final isDark = theme.brightness == Brightness.dark;
-    final bubbleColor = isDark
-        ? const Color(0xFF3A3B3C)
-        : theme.colorScheme.surfaceContainerHighest;
-    final primaryTextColor = isDark ? Colors.white : Colors.black87;
+    final bubbleColor = theme.colorScheme.surfaceContainerHighest;
+    final primaryTextColor = theme.colorScheme.onSurface;
     final hasReactions = widget.comment.likeCount > 0;
 
     return Stack(
@@ -1036,7 +1035,7 @@ class _CommentBubbleState extends State<_CommentBubble> {
                   vertical: AppSize.xxs,
                 ),
                 decoration: BoxDecoration(
-                  color: isDark ? const Color(0xFF242526) : Colors.white,
+                  color: AppColor.surfaceCard.of(context),
                   borderRadius: AppRadius.md,
                   boxShadow: [
                     BoxShadow(

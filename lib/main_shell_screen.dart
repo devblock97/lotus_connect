@@ -109,52 +109,58 @@ class _MainShellScreenState extends ConsumerState<MainShellScreen> {
         index: shellIndex,
         children: pages,
       ),
-      bottomNavigationBar: NavigationBar(
-        selectedIndex: shellIndex,
-        onDestinationSelected: (index) {
-          ref.read(shellIndexProvider.notifier).state = index;
-        },
-        labelBehavior: NavigationDestinationLabelBehavior.alwaysHide,
-        indicatorColor: theme.colorScheme.primaryContainer,
-        destinations: [
-          NavigationDestination(
-            icon: const Icon(Icons.home_outlined),
-            selectedIcon: const Icon(Icons.home_filled),
-            label: loc.tabHome,
+      bottomNavigationBar: DecoratedBox(
+        decoration: BoxDecoration(
+          border: Border(
+            top: AppBorder.hairline(theme.colorScheme.outlineVariant),
           ),
-          NavigationDestination(
-            icon: const Icon(Icons.video_camera_back_outlined),
-            selectedIcon: const Icon(Icons.video_camera_back),
-            label: loc.tabChats,
-          ),
-          NavigationDestination(
-            icon: const Icon(Icons.perm_contact_cal_outlined),
-            selectedIcon: const Icon(Icons.perm_contact_cal_sharp),
-            label: loc.contacts,
-          ),
-          NavigationDestination(
-            icon: Badge.count(
-              count: unreadNotifications,
-              isLabelVisible: unreadNotifications > 0,
-              backgroundColor: AppColor.badgeRed.of(context),
-              textColor: AppColor.white.of(context),
-              child: const Icon(Icons.notifications_none_rounded),
+        ),
+        child: NavigationBar(
+          selectedIndex: shellIndex,
+          onDestinationSelected: (index) {
+            ref.read(shellIndexProvider.notifier).state = index;
+          },
+          labelBehavior: NavigationDestinationLabelBehavior.alwaysHide,
+          destinations: [
+            NavigationDestination(
+              icon: const Icon(Icons.home_outlined),
+              selectedIcon: const Icon(Icons.home_filled),
+              label: loc.tabHome,
             ),
-            selectedIcon: Badge.count(
-              count: unreadNotifications,
-              isLabelVisible: unreadNotifications > 0,
-              backgroundColor: AppColor.badgeRed.of(context),
-              textColor: AppColor.white.of(context),
-              child: const Icon(Icons.notifications),
+            NavigationDestination(
+              icon: const Icon(Icons.video_camera_back_outlined),
+              selectedIcon: const Icon(Icons.video_camera_back),
+              label: loc.tabChats,
             ),
-            label: loc.tabAlerts,
-          ),
-          NavigationDestination(
-            icon: const Icon(Icons.person_outline),
-            selectedIcon: const Icon(Icons.person),
-            label: loc.tabProfile,
-          ),
-        ],
+            NavigationDestination(
+              icon: const Icon(Icons.perm_contact_cal_outlined),
+              selectedIcon: const Icon(Icons.perm_contact_cal_sharp),
+              label: loc.contacts,
+            ),
+            NavigationDestination(
+              icon: Badge.count(
+                count: unreadNotifications,
+                isLabelVisible: unreadNotifications > 0,
+                backgroundColor: AppColor.badgeRed.of(context),
+                textColor: AppColor.white.of(context),
+                child: const Icon(Icons.notifications_none_rounded),
+              ),
+              selectedIcon: Badge.count(
+                count: unreadNotifications,
+                isLabelVisible: unreadNotifications > 0,
+                backgroundColor: AppColor.badgeRed.of(context),
+                textColor: AppColor.white.of(context),
+                child: const Icon(Icons.notifications),
+              ),
+              label: loc.tabAlerts,
+            ),
+            NavigationDestination(
+              icon: const Icon(Icons.person_outline),
+              selectedIcon: const Icon(Icons.person),
+              label: loc.tabProfile,
+            ),
+          ],
+        ),
       ),
     );
   }

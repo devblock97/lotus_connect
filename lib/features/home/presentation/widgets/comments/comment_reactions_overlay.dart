@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:lotus_connect/app/theme/app_color.dart';
 import 'package:lotus_connect/app/theme/app_size.dart';
 
 /// Supported comment reactions corresponding to backend capabilities.
@@ -127,7 +128,7 @@ class _CommentReactionsOverlayState extends State<CommentReactionsOverlay>
         child: Container(
           padding: AppPadding.chip,
           decoration: BoxDecoration(
-            color: isDark ? const Color(0xFF26262B) : const Color(0xFFFFFFFF),
+            color: AppColor.surfaceElevated.of(context),
             borderRadius: AppRadius.full,
             boxShadow: [
               BoxShadow(

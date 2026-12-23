@@ -4,6 +4,7 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:intl/intl.dart';
+import 'package:lotus_connect/app/theme/app_color.dart';
 import 'package:lotus_connect/app/theme/app_size.dart';
 import 'package:lotus_connect/core/utils/utils.dart';
 import 'package:lotus_connect/features/chat/domain/entities/media_entity.dart';
@@ -553,9 +554,10 @@ class _PostCardState extends State<PostCard> with TickerProviderStateMixin {
           gradient: LinearGradient(
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
-            colors: isDark
-                ? [const Color(0xFF2C2C34), const Color(0xFF1B1B20)]
-                : [const Color(0xFFF4F6F8), const Color(0xFFE5E9EE)],
+            colors: [
+              AppColor.postAttachmentGradientStart.of(context),
+              AppColor.postAttachmentGradientEnd.of(context),
+            ],
           ),
           border: AppBorder.all(
             theme.dividerColor.withValues(alpha: 0.1),
@@ -587,9 +589,7 @@ class _PostCardState extends State<PostCard> with TickerProviderStateMixin {
 
   Widget _buildImagePlaceholder(ThemeData theme) {
     return ColoredBox(
-      color: theme.brightness == Brightness.dark
-          ? const Color(0xFF1E1E22)
-          : const Color(0xFFF0F0F0),
+      color: AppColor.mediaPlaceholder.of(context),
       child: const Center(
         child: SizedBox(
           width: AppSize.loaderSizeMd,

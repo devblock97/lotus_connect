@@ -40,6 +40,9 @@ class SendMessageCommand implements ChatCommand<Message> {
   final SaveLocalMessageUseCase _saveLocalMessageUseCase;
   final DeleteLocalMessageUseCase _deleteLocalMessageUseCase;
 
+  /// Tracks latest optimistics state (including uploaded media URL s on partial progress)
+  Message? _optimisticMessage;
+
   Message createOptimisticMessage() {
     if (existingMessage != null) {
       return existingMessage!.copyWith(
@@ -75,11 +78,14 @@ class SendMessageCommand implements ChatCommand<Message> {
 
   @override
   FutureResult<Message> execute() async {
+    // Optimistically persist 'sending' message immdiately (triggers watchMessages)
     final optimistic = createOptimisticMessage();
+    _optimisticMessage = optimistic;
+    await _saveLocalMessageUseCase(
+      SaveLocalMessageParam(message: optimistic),
+    );
 
     try {
-      var mediaModels = <MediaModel>[];
-
       // Determine local file paths to upload (from XFile list
       // or saved local MediaModels)
       final localPathsToUpload = <String>[
@@ -95,6 +101,8 @@ class SendMessageCommand implements ChatCommand<Message> {
           existingMessage?.medias.where((m) => isValidUrl(m.url)).toList() ??
               <MediaModel>[];
 
+      var mediaModels = alreadyUploadedMedias;
+
       if (localPathsToUpload.isNotEmpty) {
         final uploadResult = await _uploadFileUseCase(
           UploadFileParam(paths: localPathsToUpload),
@@ -105,14 +113,14 @@ class SendMessageCommand implements ChatCommand<Message> {
 
         if (uploadFailureOrFiles.isLeft()) {
           final failure = uploadFailureOrFiles.getLeft().toNullable()!;
-          await _markAsFailed(optimistic);
+          await undo();
           return left(failure);
         }
 
-        final fileUrl = uploadFailureOrFiles.getRight().toNullable();
+        final uploaded = uploadFailureOrFiles.getRight().toNullable();
         mediaModels = [
           ...alreadyUploadedMedias,
-          ...(fileUrl?.files ?? []).map(
+          ...(uploaded?.files ?? []).map(
             (f) => MediaModel(
               url: f.url,
               fileName: f.fileName,
@@ -122,10 +130,12 @@ class SendMessageCommand implements ChatCommand<Message> {
             ),
           ),
         ];
-      } else {
-        mediaModels = alreadyUploadedMedias;
       }
 
+      // Checkpoint uploaded URLs so a failed send won't re-upload on retry
+      _optimisticMessage = optimistic.copyWith(medias: mediaModels);
+
+      // Dispatch message to remote server
       final sendResult = await _sendMessageUseCase(
         SendMessageParams(
           conversationId: conversationId,
@@ -136,12 +146,9 @@ class SendMessageCommand implements ChatCommand<Message> {
         ),
       );
 
+      // Reconcile on success or mark failed via undo()
       return await sendResult.fold((failure) async {
-        await _markAsFailed(
-          optimistic.copyWith(
-            medias: mediaModels.isNotEmpty ? mediaModels : null,
-          ),
-        );
+        await undo();
         return left(failure);
       }, (remoteMessage) async {
         await _deleteLocalMessageUseCase(id);
@@ -151,20 +158,9 @@ class SendMessageCommand implements ChatCommand<Message> {
         return right(remoteMessage);
       });
     } on Object catch (e) {
-      await _markAsFailed(optimistic);
+      await undo();
       return left(ServerFailure(e.toString()));
     }
-  }
-
-  Future<void> _markAsFailed(Message message) async {
-    await _saveLocalMessageUseCase(
-      SaveLocalMessageParam(
-        message: message.copyWith(
-          status: MessageStatus.failed,
-          isError: true,
-        ),
-      ),
-    );
   }
 
   @override
@@ -172,6 +168,16 @@ class SendMessageCommand implements ChatCommand<Message> {
 
   @override
   Future<void> undo() async {
-    await _deleteLocalMessageUseCase(id);
+    final snapshot = _optimisticMessage;
+    if (snapshot == null) return;
+
+    await _saveLocalMessageUseCase(
+      SaveLocalMessageParam(
+        message: snapshot.copyWith(
+          status: MessageStatus.failed,
+          isError: true,
+        ),
+      ),
+    );
   }
 }
