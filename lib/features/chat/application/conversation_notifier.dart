@@ -187,16 +187,6 @@ class PrivateActiveConversationNotifier
             existingMessage: msg,
           );
 
-          // Mark as sending in SQLite so UI shows sending indicator
-          await _saveLocalMessageUseCase(
-            SaveLocalMessageParam(
-              message: msg.copyWith(
-                status: MessageStatus.sending,
-                isError: false,
-              ),
-            ),
-          );
-
           final result = await command.execute();
           if (result.isLeft()) {
             // Stop flushing further messages if network is still unreachable
@@ -218,15 +208,6 @@ class PrivateActiveConversationNotifier
       text: msg.content,
       replyToId: msg.replyToId,
       existingMessage: msg,
-    );
-
-    await _saveLocalMessageUseCase(
-      SaveLocalMessageParam(
-        message: msg.copyWith(
-          status: MessageStatus.sending,
-          isError: false,
-        ),
-      ),
     );
 
     final result = await command.execute();
@@ -371,27 +352,25 @@ class PrivateActiveConversationNotifier
     final convId = state.conversationId;
     if (convId == null) return;
 
-    final command = _commandFactory.createSendMessageCommand(
-      conversationId: convId,
-      text: trimmedText,
-      replyToId: state.replyingToMessage?.id,
-      medias: medias,
-    );
+    final replyToId = state.replyingToMessage?.id;
 
-    final optimisticMessage = command.createOptimisticMessage();
-
-    // Update UI immediately and clear active reply preview
+    // Clear composer UI state and active reply preview immediately
     state = state.copyWith(
-      messages: [...state.messages, optimisticMessage],
       clearReplyingTo: true,
       isMediaLoading: medias.isNotEmpty,
       mediaLength: medias.length,
     );
 
-    await _saveLocalMessageUseCase(
-      SaveLocalMessageParam(message: optimisticMessage),
+    unawaited(updateDraft(''));
+
+    final command = _commandFactory.createSendMessageCommand(
+      conversationId: convId,
+      text: trimmedText,
+      replyToId: replyToId,
+      medias: medias,
     );
-    await updateDraft('');
+
+    final optimisticMessage = command.createOptimisticMessage();
 
     final result = await command.execute();
 
@@ -399,38 +378,9 @@ class PrivateActiveConversationNotifier
 
     await result.fold(
       (failure) async {
-        final failedList = state.messages.map((m) {
-          if (m.id == command.id) {
-            return m.copyWith(status: MessageStatus.failed, isError: true);
-          }
-          return m;
-        }).toList();
-
-        state = state.copyWith(
-          messages: failedList,
-          errorMessage: failure.message,
-        );
-
-        // Persist failed status in SQLite rather than leaving phantom messages
-        await _saveLocalMessageUseCase(
-          SaveLocalMessageParam(
-            message: optimisticMessage.copyWith(
-              status: MessageStatus.failed,
-              isError: true,
-            ),
-          ),
-        );
+        state = state.copyWith(errorMessage: failure.message);
       },
-      (confirmedMessage) {
-        state = state.copyWith(
-          messages: state.messages
-              .map(
-                (message) =>
-                    message.id == command.id ? confirmedMessage : message,
-              )
-              .toList(),
-        );
-      },
+      (_) {},
     );
   }
 

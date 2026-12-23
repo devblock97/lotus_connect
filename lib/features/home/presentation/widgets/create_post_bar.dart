@@ -55,9 +55,8 @@ class CreatePostBar extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final theme = Theme.of(context);
-    final isDark = theme.brightness == Brightness.dark;
-    final primaryTextColor = isDark ? Colors.white : Colors.black87;
-    final subtextColor = isDark ? Colors.white60 : Colors.black54;
+    final primaryTextColor = theme.colorScheme.onSurface;
+    final subtextColor = theme.colorScheme.onSurfaceVariant;
     final loc = AppLocalizations.of(context);
 
     final settings = ref.watch(settingsNotifierProvider).settings;
@@ -86,7 +85,7 @@ class CreatePostBar extends ConsumerWidget {
         ),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withValues(alpha: isDark ? 0.2 : 0.04),
+            color: AppColor.shadow.of(context),
             blurRadius: 10,
             offset: const Offset(0, 3),
           ),
@@ -124,10 +123,10 @@ class CreatePostBar extends ConsumerWidget {
                       vertical: AppSize.bubbleVertical,
                     ),
                     decoration: BoxDecoration(
-                      color: theme.scaffoldBackgroundColor,
+                      color: AppColor.surfacePill.of(context),
                       borderRadius: AppRadius.xxl,
                       border: AppBorder.all(
-                        theme.dividerColor.withValues(alpha: 0.15),
+                        theme.dividerColor.withValues(alpha: 0.35),
                       ),
                     ),
                     child: Text(
@@ -162,7 +161,7 @@ class CreatePostBar extends ConsumerWidget {
               Flexible(
                 child: _QuickActionButton(
                   icon: Icons.photo_library_rounded,
-                  iconColor: const Color(0xFF4CAF50),
+                  iconColor: AppColor.postPhotoGreen.of(context),
                   label: loc?.photo ?? 'Photo',
                   textColor: primaryTextColor,
                   onTap: () => _pickGallery(context),
@@ -173,7 +172,7 @@ class CreatePostBar extends ConsumerWidget {
               Flexible(
                 child: _QuickActionButton(
                   icon: Icons.camera_alt_rounded,
-                  iconColor: const Color(0xFF2196F3),
+                  iconColor: AppColor.pastelSkyAccent.of(context),
                   label: loc?.camera ?? 'Camera',
                   textColor: primaryTextColor,
                   onTap: () => _pickCamera(context),
@@ -195,7 +194,7 @@ class CreatePostBar extends ConsumerWidget {
               Flexible(
                 child: _QuickActionButton(
                   icon: Icons.emoji_emotions_rounded,
-                  iconColor: const Color(0xFFFFB300),
+                  iconColor: AppColor.pastelSunAccent.of(context),
                   label: loc?.feeling ?? 'Feeling',
                   textColor: primaryTextColor,
                   onTap: () => _openCreatePost(context),

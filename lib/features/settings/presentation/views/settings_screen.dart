@@ -216,7 +216,7 @@ class SettingsScreen extends ConsumerWidget {
                           mode: AppThemeMode.light,
                           title: loc.themeLight,
                           isSelected: settings.themeMode == AppThemeMode.light,
-                          bgColor: AppColor.cardSurface.light,
+                          bgColor: AppColor.background.light,
                           onTap: () =>
                               notifier.setThemeMode(AppThemeMode.light),
                         ),
@@ -228,7 +228,7 @@ class SettingsScreen extends ConsumerWidget {
                           mode: AppThemeMode.dark,
                           title: loc.themeDark,
                           isSelected: settings.themeMode == AppThemeMode.dark,
-                          bgColor: AppColor.cardSurface.dark,
+                          bgColor: AppColor.background.dark,
                           onTap: () => notifier.setThemeMode(AppThemeMode.dark),
                         ),
                       ),
@@ -239,7 +239,7 @@ class SettingsScreen extends ConsumerWidget {
                           mode: AppThemeMode.sepia,
                           title: loc.themeSepia,
                           isSelected: settings.themeMode == AppThemeMode.sepia,
-                          bgColor: AppColor.surface.sepia,
+                          bgColor: AppColor.background.sepia,
                           onTap: () =>
                               notifier.setThemeMode(AppThemeMode.sepia),
                         ),
@@ -314,6 +314,13 @@ class SettingsScreen extends ConsumerWidget {
     required Color bgColor,
     required VoidCallback onTap,
   }) {
+    final theme = Theme.of(context);
+    final previewCard = AppColor.cardSurface.byMode(mode);
+    final previewAccent = AppColor.primary.byMode(mode);
+    final previewBorder = isSelected
+        ? theme.colorScheme.primary
+        : AppColor.outlineVariant.byMode(mode);
+
     return GestureDetector(
       onTap: onTap,
       child: Container(
@@ -322,9 +329,7 @@ class SettingsScreen extends ConsumerWidget {
           color: bgColor,
           borderRadius: AppRadius.md,
           border: AppBorder.all(
-            isSelected
-                ? AppColor.inkSolid.of(context)
-                : AppColor.transparent.of(context),
+            previewBorder,
             width: isSelected ? AppSize.borderThick : AppSize.borderThin,
           ),
         ),
@@ -332,9 +337,25 @@ class SettingsScreen extends ConsumerWidget {
           children: [
             Container(
               height: AppSize.xxxl,
+              padding: AppPadding.xs,
               decoration: BoxDecoration(
-                color: AppColor.inkMuted.of(context).withValues(alpha: 0.2),
+                color: previewCard,
                 borderRadius: AppRadius.sm,
+                border: AppBorder.all(
+                  AppColor.outlineVariant.byMode(mode),
+                  width: AppSize.borderHairline,
+                ),
+              ),
+              child: Align(
+                alignment: Alignment.bottomRight,
+                child: Container(
+                  width: AppSize.xl,
+                  height: AppSize.sm,
+                  decoration: BoxDecoration(
+                    color: previewAccent,
+                    borderRadius: AppRadius.full,
+                  ),
+                ),
               ),
             ),
             AppGap.vSm,

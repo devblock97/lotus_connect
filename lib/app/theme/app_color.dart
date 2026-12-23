@@ -40,79 +40,79 @@ class AppColor {
   }
 
   // ---------------------------------------------------------------------------
-  // Material 3 Core ColorScheme Tokens
+  // Material 3 Core ColorScheme Tokens (MindfulMe Calm Botanical Palette)
   // ---------------------------------------------------------------------------
 
   static const AppModeColor primary = AppModeColor(
-    light: Color(0xFFD96B8A),
-    dark: Color(0xFFF4A3B8),
-    sepia: Color(0xFFA86454),
+    light: Color(0xFF275D5C),
+    dark: Color(0xFF7BC4B8),
+    sepia: Color(0xFF3D6B62),
   );
 
   static const AppModeColor onPrimary = AppModeColor(
     light: Color(0xFFFFFFFF),
-    dark: Color(0xFF4A1C2A),
+    dark: Color(0xFF0E3331),
     sepia: Color(0xFFFFFFFF),
   );
 
   static const AppModeColor primaryContainer = AppModeColor(
-    light: Color(0xFFFCE7EE),
-    dark: Color(0xFF5C3242),
-    sepia: Color(0xFFF5DDD6),
+    light: Color(0xFFE1F2EE),
+    dark: Color(0xFF1F4A48),
+    sepia: Color(0xFFDFECE6),
   );
 
   static const AppModeColor onPrimaryContainer = AppModeColor(
-    light: Color(0xFF3E1220),
-    dark: Color(0xFFFCE7EE),
-    sepia: Color(0xFF3A1A14),
+    light: Color(0xFF163B3A),
+    dark: Color(0xFFD7F1EB),
+    sepia: Color(0xFF1B3833),
   );
 
   static const AppModeColor secondary = AppModeColor(
-    light: Color(0xFF7C6992),
-    dark: Color(0xFFD5C4E8),
-    sepia: Color(0xFF8C7365),
+    light: Color(0xFF7E6BB3),
+    dark: Color(0xFFC4B5ED),
+    sepia: Color(0xFF826D85),
   );
 
   static const AppModeColor onSecondary = AppModeColor(
     light: Color(0xFFFFFFFF),
-    dark: Color(0xFF382A4A),
+    dark: Color(0xFF2D204D),
     sepia: Color(0xFFFFFFFF),
   );
 
   static const AppModeColor secondaryContainer = AppModeColor(
-    light: Color(0xFFF3ECF9),
-    dark: Color(0xFF4E3F63),
-    sepia: Color(0xFFF2E6D8),
+    light: Color(0xFFEFEAFF),
+    dark: Color(0xFF3A3059),
+    sepia: Color(0xFFEBE1EC),
   );
 
   static const AppModeColor onSecondaryContainer = AppModeColor(
-    light: Color(0xFF2B1E3D),
-    dark: Color(0xFFF3ECF9),
-    sepia: Color(0xFF33261E),
+    light: Color(0xFF322457),
+    dark: Color(0xFFEFEAFF),
+    sepia: Color(0xFF342536),
   );
 
   static const AppModeColor tertiary = AppModeColor(
-    light: Color(0xFF4E8774),
-    dark: Color(0xFFA8DEC9),
-    sepia: Color(0xFF6E8562),
+    light: Color(0xFFD9826C),
+    dark: Color(0xFFF0AD96),
+    sepia: Color(0xFFB56850),
   );
 
   static const AppModeColor onTertiary = AppModeColor(
     light: Color(0xFFFFFFFF),
-    dark: Color(0xFF1A3D31),
+    dark: Color(0xFF4E1F13),
     sepia: Color(0xFFFFFFFF),
   );
 
   static const AppModeColor tertiaryContainer = AppModeColor(
-    light: Color(0xFFDDF5EC),
-    dark: Color(0xFF2F5648),
-    sepia: Color(0xFFE5EFE0),
+    light: Color(0xFFFCEBE4),
+    dark: Color(0xFF573026),
+    sepia: Color(0xFFF3E0D6),
   );
 
   static const AppModeColor onTertiaryContainer = AppModeColor(
-    light: Color(0xFF0E2920),
-    dark: Color(0xFFDDF5EC),
-    sepia: Color(0xFF212E1A),
+    light: Color(0xFF542519),
+    dark: Color(0xFFFCEBE4),
+    sepia: Color(0xFF482217),
   );
 
   static const AppModeColor error = AppModeColor(
@@ -129,38 +129,114 @@ class AppColor {
 
   static const AppModeColor surface = AppModeColor(
     light: Color(0xFFFFFFFF),
-    dark: Color(0xFF1E222B),
-    sepia: Color(0xFFFAF6EE),
+    dark: Color(0xFF1C2628),
+    sepia: Color(0xFFFCF8F0),
   );
 
   static const AppModeColor onSurface = AppModeColor(
-    light: Color(0xFF1E2028),
-    dark: Color(0xFFF1F3F9),
-    sepia: Color(0xFF3E3227),
+    light: Color(0xFF1E2D2E),
+    dark: Color(0xFFEFF4F3),
+    sepia: Color(0xFF372F27),
   );
 
   static const AppModeColor surfaceContainerHighest = AppModeColor(
-    light: Color(0xFFF3F4F8),
-    dark: Color(0xFF323846),
-    sepia: Color(0xFFEFE7D6),
+    light: Color(0xFFF1EFEA),
+    dark: Color(0xFF283538),
+    sepia: Color(0xFFEDE4D3),
   );
 
   static const AppModeColor onSurfaceVariant = AppModeColor(
-    light: Color(0xFF5A5E6B),
-    dark: Color(0xFFC8CDD8),
-    sepia: Color(0xFF685948),
+    light: Color(0xFF637374),
+    dark: Color(0xFFA1B2B1),
+    sepia: Color(0xFF6D6153),
   );
 
   static const AppModeColor outline = AppModeColor(
-    light: Color(0xFF8E93A2),
-    dark: Color(0xFF949AA8),
-    sepia: Color(0xFF968671),
+    light: Color(0xFF9AA7A7),
+    dark: Color(0xFF6E8080),
+    sepia: Color(0xFF998C7A),
   );
 
   static const AppModeColor outlineVariant = AppModeColor(
-    light: Color(0xFFE4E6EE),
-    dark: Color(0xFF383E4C),
-    sepia: Color(0xFFE2D5C1),
+    light: Color(0xFFE8E4DC),
+    dark: Color(0xFF2A3739),
+    sepia: Color(0xFFE1D6C3),
+  );
+
+  // ---------------------------------------------------------------------------
+  // Pastel Category / Accent Tokens (Chips, Tags, Quick Cards & Moods)
+  // ---------------------------------------------------------------------------
+
+  static const AppModeColor pastelSageTint = AppModeColor(
+    light: Color(0xFFE9F5E1),
+    dark: Color(0xFF243B29),
+    sepia: Color(0xFFE5EEDB),
+  );
+
+  static const AppModeColor pastelSageAccent = AppModeColor(
+    light: Color(0xFF4E8A58),
+    dark: Color(0xFF9AD49E),
+    sepia: Color(0xFF4F7A4D),
+  );
+
+  static const AppModeColor pastelLavenderTint = AppModeColor(
+    light: Color(0xFFEFEAFF),
+    dark: Color(0xFF342C4F),
+    sepia: Color(0xFFECE2EE),
+  );
+
+  static const AppModeColor pastelLavenderAccent = AppModeColor(
+    light: Color(0xFF7E6BB3),
+    dark: Color(0xFFC4B5ED),
+    sepia: Color(0xFF7D6782),
+  );
+
+  static const AppModeColor pastelPeachTint = AppModeColor(
+    light: Color(0xFFFCEBE4),
+    dark: Color(0xFF4D2E25),
+    sepia: Color(0xFFF4E2D8),
+  );
+
+  static const AppModeColor pastelPeachAccent = AppModeColor(
+    light: Color(0xFFD9826C),
+    dark: Color(0xFFF0AD96),
+    sepia: Color(0xFFB86952),
+  );
+
+  static const AppModeColor pastelSunTint = AppModeColor(
+    light: Color(0xFFFDF3D7),
+    dark: Color(0xFF473B1E),
+    sepia: Color(0xFFF5EBD0),
+  );
+
+  static const AppModeColor pastelSunAccent = AppModeColor(
+    light: Color(0xFFC99324),
+    dark: Color(0xFFF2CE6B),
+    sepia: Color(0xFFB58425),
+  );
+
+  static const AppModeColor pastelSkyTint = AppModeColor(
+    light: Color(0xFFE6F1FC),
+    dark: Color(0xFF1F3447),
+    sepia: Color(0xFFE3ECF2),
+  );
+
+  static const AppModeColor pastelSkyAccent = AppModeColor(
+    light: Color(0xFF528BC8),
+    dark: Color(0xFF9BC5F0),
+    sepia: Color(0xFF517A9C),
+  );
+
+  static const AppModeColor pastelBlushTint = AppModeColor(
+    light: Color(0xFFFCE8EB),
+    dark: Color(0xFF4A2830),
+    sepia: Color(0xFFF3E1E3),
+  );
+
+  static const AppModeColor pastelBlushAccent = AppModeColor(
+    light: Color(0xFFD66D7E),
+    dark: Color(0xFFF2A7B3),
+    sepia: Color(0xFFB8606E),
   );
 
   // ---------------------------------------------------------------------------
@@ -168,57 +244,57 @@ class AppColor {
   // ---------------------------------------------------------------------------
 
   static const AppModeColor brandAccent = AppModeColor(
-    light: Color(0xFFD96B8A),
-    dark: Color(0xFFF4A3B8),
-    sepia: Color(0xFFA86454),
+    light: Color(0xFF275D5C),
+    dark: Color(0xFF7BC4B8),
+    sepia: Color(0xFF3D6B62),
   );
 
   static const AppModeColor background = AppModeColor(
-    light: Color(0xFFFAFBFD),
-    dark: Color(0xFF181B23),
-    sepia: Color(0xFFFAF6EE),
+    light: Color(0xFFFAF8F4),
+    dark: Color(0xFF121A1B),
+    sepia: Color(0xFFF7F1E5),
   );
 
   static const AppModeColor cardSurface = AppModeColor(
     light: Color(0xFFFFFFFF),
-    dark: Color(0xFF252A34),
-    sepia: Color(0xFFF4EDE0),
+    dark: Color(0xFF1C2628),
+    sepia: Color(0xFFFCF8F0),
   );
 
   static const AppModeColor textPrimary = AppModeColor(
-    light: Color(0xFF1E2028),
-    dark: Color(0xFFF1F3F9),
-    sepia: Color(0xFF4A3C31),
+    light: Color(0xFF1E2D2E),
+    dark: Color(0xFFEFF4F3),
+    sepia: Color(0xFF372F27),
   );
 
   static const AppModeColor textSecondary = AppModeColor(
-    light: Color(0xFF6E7382),
-    dark: Color(0xFFA8B0C0),
-    sepia: Color(0xFF7D6B5D),
+    light: Color(0xFF637374),
+    dark: Color(0xFFA1B2B1),
+    sepia: Color(0xFF6D6153),
   );
 
   static const AppModeColor userBubbleBg = AppModeColor(
-    light: Color(0xFFD96B8A),
-    dark: Color(0xFF363C4A),
-    sepia: Color(0xFFA86454),
+    light: Color(0xFF275D5C),
+    dark: Color(0xFF225452),
+    sepia: Color(0xFF3D6B62),
   );
 
   static const AppModeColor userBubbleFg = AppModeColor(
     light: Color(0xFFFFFFFF),
-    dark: Color(0xFFF1F3F9),
+    dark: Color(0xFFEFF4F3),
     sepia: Color(0xFFFFFFFF),
   );
 
   static const AppModeColor aiBubbleBg = AppModeColor(
-    light: Color(0xFFF4F6FA),
-    dark: Color(0xFF252A34),
-    sepia: Color(0xFFF0E7D5),
+    light: Color(0xFFF2F0EB),
+    dark: Color(0xFF1E2A2C),
+    sepia: Color(0xFFEFE7D8),
   );
 
   static const AppModeColor aiBubbleFg = AppModeColor(
-    light: Color(0xFF1E2028),
-    dark: Color(0xFFF1F3F9),
-    sepia: Color(0xFF4A3C31),
+    light: Color(0xFF1E2D2E),
+    dark: Color(0xFFEFF4F3),
+    sepia: Color(0xFF372F27),
   );
 
   static const AppModeColor codeBlockBg = AppModeColor(
@@ -248,79 +324,79 @@ class AppColor {
   static const AppModeColor black = AppModeColor.all(Colors.black);
 
   static const AppModeColor inkPrimary = AppModeColor(
-    light: Colors.black87,
-    dark: Colors.white,
-    sepia: Color(0xFF3B2F1E),
+    light: Color(0xFF1E2D2E),
+    dark: Color(0xFFEFF4F3),
+    sepia: Color(0xFF372F27),
   );
 
   static const AppModeColor inkSolid = AppModeColor(
-    light: Colors.black,
-    dark: Colors.white,
-    sepia: Color(0xFF3B2F1E),
+    light: Color(0xFF162425),
+    dark: Color(0xFFFFFFFF),
+    sepia: Color(0xFF372F27),
   );
 
   static const AppModeColor inkSecondary = AppModeColor(
-    light: Colors.black54,
+    light: Color(0x991E2D2E),
     dark: Colors.white60,
     sepia: Color(0xFF5C4E39),
   );
 
   static const AppModeColor inkTertiary = AppModeColor(
-    light: Colors.black45,
+    light: Color(0x731E2D2E),
     dark: Colors.white54,
     sepia: Color(0xFF796556),
   );
 
   static const AppModeColor inkMuted = AppModeColor(
-    light: Colors.grey,
-    dark: Color(0xFFA0A0A5),
+    light: Color(0xFF7E8E8E),
+    dark: Color(0xFF94A6A5),
     sepia: Color(0xFF796556),
   );
 
   static const AppModeColor inkMutedStrong = AppModeColor(
-    light: Color(0xFF424242),
-    dark: Color(0xFFD1D5DB),
+    light: Color(0xFF3A4B4C),
+    dark: Color(0xFFCDE0DD),
     sepia: Color(0xFF4A3B32),
   );
 
   static const AppModeColor inkMutedDark = AppModeColor(
-    light: Color(0xFF616161),
-    dark: Color(0xFF9CA3AF),
+    light: Color(0xFF566768),
+    dark: Color(0xFF9CB0AE),
     sepia: Color(0xFF5C4E39),
   );
 
   static const AppModeColor inkMutedMedium = AppModeColor(
-    light: Color(0xFF757575),
-    dark: Color(0xFFA0A0A5),
+    light: Color(0xFF6B7C7C),
+    dark: Color(0xFF8FA1A0),
     sepia: Color(0xFF796556),
   );
 
   static const AppModeColor inkSubtle = AppModeColor(
-    light: Color(0xFFBDBDBD),
-    dark: Color(0xFF71717A),
+    light: Color(0xFFB5BDBB),
+    dark: Color(0xFF627474),
     sepia: Color(0xFF9C8972),
   );
 
   static const AppModeColor dividerSubtle = AppModeColor(
-    light: Colors.black12,
-    dark: Colors.white12,
+    light: Color(0x1F1E2D2E),
+    dark: Color(0x1FEFF4F3),
     sepia: Color(0x264A3B32),
   );
 
   static const AppModeColor borderFaint = AppModeColor(
-    light: Color(0x0D000000),
-    dark: Color(0x14FFFFFF),
+    light: Color(0x121E2D2E),
+    dark: Color(0x14EFF4F3),
     sepia: Color(0x1F4A3B32),
   );
 
   static const AppModeColor shadow = AppModeColor(
-    light: Color(0x14000000),
-    dark: Color(0x4D000000),
+    light: Color(0x121E2D2E),
+    dark: Color(0x4D081011),
     sepia: Color(0x1F3B2F1E),
   );
 
   static const AppModeColor scrim = AppModeColor(
-    light: Colors.black54,
+    light: Color(0x8A1E2D2E),
     dark: Colors.black54,
     sepia: Color(0x8A2C1D18),
   );
@@ -331,139 +407,139 @@ class AppColor {
 
   static const AppModeColor surfaceElevated = AppModeColor(
     light: Color(0xFFFFFFFF),
-    dark: Color(0xFF2C323E),
-    sepia: Color(0xFFF7F1E5),
+    dark: Color(0xFF233032),
+    sepia: Color(0xFFFCF8F0),
   );
 
   static const AppModeColor surfaceSheet = AppModeColor(
     light: Color(0xFFFFFFFF),
-    dark: Color(0xFF252A34),
+    dark: Color(0xFF182224),
     sepia: Color(0xFFFAF6EE),
   );
 
   static const AppModeColor surfaceCard = AppModeColor(
     light: Color(0xFFFFFFFF),
-    dark: Color(0xFF262B36),
-    sepia: Color(0xFFF4EDE0),
+    dark: Color(0xFF1C2628),
+    sepia: Color(0xFFFCF8F0),
   );
 
   static const AppModeColor surfaceMuted = AppModeColor(
-    light: Color(0xFFF5F7FA),
-    dark: Color(0xFF303644),
+    light: Color(0xFFF4F2ED),
+    dark: Color(0xFF232F32),
     sepia: Color(0xFFF0E6D4),
   );
 
   static const AppModeColor surfaceTrack = AppModeColor(
-    light: Color(0xFFF7F8FA),
-    dark: Color(0xFF2A2F3B),
+    light: Color(0xFFF3F1EC),
+    dark: Color(0xFF1F2B2D),
     sepia: Color(0xFFEFE7D6),
   );
 
   static const AppModeColor surfacePill = AppModeColor(
-    light: Color(0xFFF2F4F8),
-    dark: Color(0xFF363C4A),
+    light: Color(0xFFF2F0EB),
+    dark: Color(0xFF273437),
     sepia: Color(0xFFEBE0CC),
   );
 
   static const AppModeColor feedBackground = AppModeColor(
-    light: Color(0xFFF5F7FA),
-    dark: Color(0xFF1B1F27),
-    sepia: Color(0xFFF5EFE2),
+    light: Color(0xFFFAF8F4),
+    dark: Color(0xFF121A1B),
+    sepia: Color(0xFFF7F1E5),
   );
 
   static const AppModeColor secondaryControlBg = AppModeColor(
-    light: Color(0xFFEDF0F5),
-    dark: Color(0xFF3B4252),
+    light: Color(0xFFEDEAE3),
+    dark: Color(0xFF2B393C),
     sepia: Color(0xFFEBE0CC),
   );
 
   static const AppModeColor storyCardEmptyBg = AppModeColor(
-    light: Color(0xFFECEFF5),
-    dark: Color(0xFF303644),
+    light: Color(0xFFEEECE6),
+    dark: Color(0xFF232F32),
     sepia: Color(0xFFEDE3D0),
   );
 
   static const AppModeColor skeletonBase = AppModeColor(
-    light: Color(0xFFECEEF4),
-    dark: Color(0xFF272C37),
+    light: Color(0xFFEDEAE3),
+    dark: Color(0xFF1C2628),
     sepia: Color(0xFFEDE3D0),
   );
 
   static const AppModeColor skeletonHighlight = AppModeColor(
-    light: Color(0xFFF7F8FC),
-    dark: Color(0xFF363D4C),
+    light: Color(0xFFF6F4EF),
+    dark: Color(0xFF273437),
     sepia: Color(0xFFF6EFE2),
   );
 
   static const AppModeColor mediaPlaceholder = AppModeColor(
-    light: Color(0xFFF4F6FA),
-    dark: Color(0xFF262B36),
+    light: Color(0xFFF2F0EB),
+    dark: Color(0xFF1E292B),
     sepia: Color(0xFFEEE5D3),
   );
 
   static const AppModeColor mediaTileBg = AppModeColor(
-    light: Color(0xFFF1F4F9),
-    dark: Color(0xFF2C323E),
+    light: Color(0xFFEEECE6),
+    dark: Color(0xFF243134),
     sepia: Color(0xFFEEE5D3),
   );
 
   static const AppModeColor mediaGradientStart = AppModeColor(
-    light: Color(0xFFE8EEF5),
-    dark: Color(0xFF303644),
+    light: Color(0xFFE8EFEA),
+    dark: Color(0xFF243334),
     sepia: Color(0xFFEFE7D6),
   );
 
   static const AppModeColor mediaGradientEnd = AppModeColor(
-    light: Color(0xFFD8E2EE),
-    dark: Color(0xFF222731),
+    light: Color(0xFFD8E5E2),
+    dark: Color(0xFF182224),
     sepia: Color(0xFFE2D5C1),
   );
 
   static const AppModeColor postAttachmentGradientStart = AppModeColor(
-    light: Color(0xFFF7F9FC),
-    dark: Color(0xFF323846),
+    light: Color(0xFFF5F3EE),
+    dark: Color(0xFF263336),
     sepia: Color(0xFFF5EFE2),
   );
 
   static const AppModeColor postAttachmentGradientEnd = AppModeColor(
-    light: Color(0xFFEDF1F7),
-    dark: Color(0xFF232832),
+    light: Color(0xFFEAE7DF),
+    dark: Color(0xFF1B2527),
     sepia: Color(0xFFEAE0CE),
   );
 
   static const AppModeColor authBackground = AppModeColor(
-    light: Color(0xFFFAFBFD),
-    dark: Color(0xFF181B23),
-    sepia: Color(0xFFFAF6EE),
+    light: Color(0xFFFAF8F4),
+    dark: Color(0xFF121A1B),
+    sepia: Color(0xFFF7F1E5),
   );
 
   static const AppModeColor authInk = AppModeColor(
-    light: Color(0xFF1E2028),
-    dark: Color(0xFFF1F3F9),
-    sepia: Color(0xFF3E3227),
+    light: Color(0xFF1E2D2E),
+    dark: Color(0xFFEFF4F3),
+    sepia: Color(0xFF372F27),
   );
 
   static const AppModeColor authDivider = AppModeColor(
-    light: Color(0xFFF1F3F8),
-    dark: Color(0xFF323846),
+    light: Color(0xFFEEEBE4),
+    dark: Color(0xFF263335),
     sepia: Color(0xFFE5D9C5),
   );
 
   static const AppModeColor authBorder = AppModeColor(
-    light: Color(0xFFE5E8F0),
-    dark: Color(0xFF3E4556),
+    light: Color(0xFFE8E4DC),
+    dark: Color(0xFF304043),
     sepia: Color(0xFFE2D5C1),
   );
 
   static const AppModeColor authCtaBg = AppModeColor(
-    light: Color(0xFFD96B8A),
-    dark: Color(0xFFF4A3B8),
-    sepia: Color(0xFFA86454),
+    light: Color(0xFF275D5C),
+    dark: Color(0xFF7BC4B8),
+    sepia: Color(0xFF3D6B62),
   );
 
   static const AppModeColor authCtaFg = AppModeColor(
     light: Colors.white,
-    dark: Color(0xFF3E1220),
+    dark: Color(0xFF0E3331),
     sepia: Colors.white,
   );
 
@@ -897,51 +973,51 @@ class AppColor {
   // ---------------------------------------------------------------------------
 
   static const AppModeColor profileCoverStart = AppModeColor(
-    light: Color(0xFF2563EB),
-    dark: Color(0xFF1E3A8A),
-    sepia: Color(0xFF7C4D2B),
+    light: Color(0xFF275D5C),
+    dark: Color(0xFF1A3F3E),
+    sepia: Color(0xFF3D6B62),
   );
 
   static const AppModeColor profileCoverMid = AppModeColor(
-    light: Color(0xFF4F46E5),
-    dark: Color(0xFF312E81),
-    sepia: Color(0xFF8A5A2B),
+    light: Color(0xFF4B8B85),
+    dark: Color(0xFF2C5C58),
+    sepia: Color(0xFF5E8273),
   );
 
   static const AppModeColor profileCoverEnd = AppModeColor(
-    light: Color(0xFF7C3AED),
-    dark: Color(0xFF4C1D95),
-    sepia: Color(0xFF5D4037),
+    light: Color(0xFF8CAEB8),
+    dark: Color(0xFF3F5F69),
+    sepia: Color(0xFF8B9A8C),
   );
 
   static const AppModeColor contactsBannerStart = AppModeColor(
-    light: Color(0xFFD96B8A),
-    dark: Color(0xFFF4A3B8),
-    sepia: Color(0xFFA86454),
+    light: Color(0xFF275D5C),
+    dark: Color(0xFF7BC4B8),
+    sepia: Color(0xFF3D6B62),
   );
 
   static const AppModeColor contactsBannerMid = AppModeColor(
-    light: Color(0xFFE88D96),
-    dark: Color(0xFFF8C0C8),
-    sepia: Color(0xFFC47D68),
+    light: Color(0xFF3A7D78),
+    dark: Color(0xFF98D4C9),
+    sepia: Color(0xFF568378),
   );
 
   static const AppModeColor contactsBannerEnd = AppModeColor(
-    light: Color(0xFFF5B097),
-    dark: Color(0xFFA8DEC9),
-    sepia: Color(0xFFDCA382),
+    light: Color(0xFF68A89A),
+    dark: Color(0xFFB7E0D5),
+    sepia: Color(0xFF7FA393),
   );
 
   static const AppModeColor contactsTabLabel = AppModeColor(
     light: Colors.white,
-    dark: Color(0xFF3E1220),
+    dark: Color(0xFF0E3331),
     sepia: Colors.white,
   );
 
   static const AppModeColor contactsSelectedTabBg = AppModeColor(
-    light: Color(0xFFD96B8A),
-    dark: Color(0xFFF4A3B8),
-    sepia: Color(0xFFA86454),
+    light: Color(0xFF275D5C),
+    dark: Color(0xFF7BC4B8),
+    sepia: Color(0xFF3D6B62),
   );
 
   // ---------------------------------------------------------------------------
@@ -1046,100 +1122,100 @@ class AppColor {
 
   static const List<AppModeColor> avatarPalette = [
     AppModeColor(
-      light: Color(0xFF673AB7),
-      dark: Color(0xFF7E57C2),
-      sepia: Color(0xFF6D4C41),
+      light: Color(0xFF4E8A58),
+      dark: Color(0xFF74B37E),
+      sepia: Color(0xFF4F7A4D),
     ),
     AppModeColor(
-      light: Color(0xFF3F51B5),
-      dark: Color(0xFF5C6BC0),
-      sepia: Color(0xFF5D4037),
+      light: Color(0xFF7E6BB3),
+      dark: Color(0xFFA594D6),
+      sepia: Color(0xFF7D6782),
     ),
     AppModeColor(
-      light: Color(0xFF009688),
-      dark: Color(0xFF26A69A),
-      sepia: Color(0xFF4E6B50),
+      light: Color(0xFF3A7D78),
+      dark: Color(0xFF6BB0AA),
+      sepia: Color(0xFF3D6B62),
     ),
     AppModeColor(
-      light: Color(0xFFE91E63),
-      dark: Color(0xFFEC407A),
-      sepia: Color(0xFFA14A58),
+      light: Color(0xFFD9826C),
+      dark: Color(0xFFE8A391),
+      sepia: Color(0xFFB56850),
     ),
     AppModeColor(
-      light: Color(0xFFFF5722),
-      dark: Color(0xFFFF7043),
-      sepia: Color(0xFFB85D3B),
+      light: Color(0xFF528BC8),
+      dark: Color(0xFF7FB0E3),
+      sepia: Color(0xFF517A9C),
     ),
   ];
 
   static const List<AppModeColor> friendAvatarPalette = [
     AppModeColor(
-      light: Color(0xFF4F46E5),
-      dark: Color(0xFF6366F1),
-      sepia: Color(0xFF5D4037),
+      light: Color(0xFF7E6BB3),
+      dark: Color(0xFFA594D6),
+      sepia: Color(0xFF7D6782),
     ),
     AppModeColor(
-      light: Color(0xFF0891B2),
-      dark: Color(0xFF22D3EE),
-      sepia: Color(0xFF4E6B50),
+      light: Color(0xFF3A7D78),
+      dark: Color(0xFF7BC4B8),
+      sepia: Color(0xFF3D6B62),
     ),
     AppModeColor(
-      light: Color(0xFF059669),
-      dark: Color(0xFF10B981),
-      sepia: Color(0xFF3F6212),
+      light: Color(0xFF4E8A58),
+      dark: Color(0xFF81C28A),
+      sepia: Color(0xFF4F7A4D),
     ),
     AppModeColor(
-      light: Color(0xFFD97706),
-      dark: Color(0xFFF59E0B),
-      sepia: Color(0xFF9A5B13),
+      light: Color(0xFFC99324),
+      dark: Color(0xFFE8BA55),
+      sepia: Color(0xFFB58425),
     ),
     AppModeColor(
-      light: Color(0xFFE11D48),
-      dark: Color(0xFFF43F5E),
-      sepia: Color(0xFF9F3A47),
+      light: Color(0xFFD66D7E),
+      dark: Color(0xFFEA93A2),
+      sepia: Color(0xFFB8606E),
     ),
   ];
 
   static const List<AppModeColor> notificationAvatarPalette = [
     AppModeColor(
-      light: Color(0xFF1877F2),
-      dark: Color(0xFF3B82F6),
-      sepia: Color(0xFF2563EB),
+      light: Color(0xFF528BC8),
+      dark: Color(0xFF7FB0E3),
+      sepia: Color(0xFF517A9C),
     ),
     AppModeColor(
-      light: Color(0xFFE41E3F),
-      dark: Color(0xFFFF4B66),
-      sepia: Color(0xFFB91C1C),
+      light: Color(0xFFD66D7E),
+      dark: Color(0xFFEA93A2),
+      sepia: Color(0xFFB8606E),
     ),
     AppModeColor(
-      light: Color(0xFF00A400),
-      dark: Color(0xFF22C55E),
-      sepia: Color(0xFF2E7D32),
+      light: Color(0xFF4E8A58),
+      dark: Color(0xFF81C28A),
+      sepia: Color(0xFF4F7A4D),
     ),
     AppModeColor(
-      light: Color(0xFF8B5CF6),
-      dark: Color(0xFFA78BFA),
-      sepia: Color(0xFF6D4C41),
+      light: Color(0xFF7E6BB3),
+      dark: Color(0xFFA594D6),
+      sepia: Color(0xFF7D6782),
     ),
     AppModeColor(
-      light: Color(0xFFF59E0B),
-      dark: Color(0xFFFBBF24),
-      sepia: Color(0xFFB45309),
+      light: Color(0xFFC99324),
+      dark: Color(0xFFE8BA55),
+      sepia: Color(0xFFB58425),
     ),
     AppModeColor(
-      light: Color(0xFF0EA5E9),
-      dark: Color(0xFF38BDF8),
-      sepia: Color(0xFF0284C7),
+      light: Color(0xFF3A7D78),
+      dark: Color(0xFF7BC4B8),
+      sepia: Color(0xFF3D6B62),
     ),
     AppModeColor(
-      light: Color(0xFFEC4899),
-      dark: Color(0xFFF472B6),
-      sepia: Color(0xFFBE185D),
+      light: Color(0xFFD9826C),
+      dark: Color(0xFFE8A391),
+      sepia: Color(0xFFB56850),
     ),
     AppModeColor(
-      light: Color(0xFF14B8A6),
-      dark: Color(0xFF2DD4BF),
-      sepia: Color(0xFF0F766E),
+      light: Color(0xFF5A9A8F),
+      dark: Color(0xFF82C4B8),
+      sepia: Color(0xFF4E7A72),
     ),
   ];
 

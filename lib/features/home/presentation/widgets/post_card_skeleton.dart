@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:lotus_connect/app/theme/app_color.dart';
 import 'package:lotus_connect/app/theme/app_size.dart';
 import 'package:lotus_connect/features/home/presentation/widgets/stories_tray.dart';
 
@@ -65,13 +66,8 @@ class _ShimmerState extends State<Shimmer> with SingleTickerProviderStateMixin {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final isDark = theme.brightness == Brightness.dark;
-
-    final baseColor =
-        isDark ? const Color(0xFF1E1E24) : const Color(0xFFE4E4E8);
-    final highlightColor =
-        isDark ? const Color(0xFF2E2E38) : const Color(0xFFF4F4F8);
+    final baseColor = AppColor.skeletonBase.of(context);
+    final highlightColor = AppColor.skeletonHighlight.of(context);
 
     return AnimatedBuilder(
       animation: _controller,
@@ -113,10 +109,7 @@ class ShimmerBox extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final isDark = theme.brightness == Brightness.dark;
-    final fallbackColor =
-        isDark ? const Color(0xFF1E1E24) : const Color(0xFFE4E4E8);
+    final fallbackColor = AppColor.skeletonBase.of(context);
 
     final shimmer = ShimmerScope.of(context);
 

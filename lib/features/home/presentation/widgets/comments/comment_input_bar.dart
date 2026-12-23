@@ -5,6 +5,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:lotus_connect/app/theme/app_color.dart';
 import 'package:lotus_connect/app/theme/app_size.dart';
 import 'package:lotus_connect/features/home/presentation/models/comment_ui_model.dart';
 import 'package:lotus_connect/l10n/app_localizations.dart';
@@ -196,9 +197,9 @@ class _CommentInputBarState extends State<CommentInputBar> {
     final theme = Theme.of(context);
     final loc = AppLocalizations.of(context);
     final isDark = theme.brightness == Brightness.dark;
-    final surfaceColor = isDark ? const Color(0xFF1E1E22) : Colors.white;
-    final primaryTextColor = isDark ? Colors.white : Colors.black87;
-    final subtextColor = isDark ? Colors.white60 : Colors.black54;
+    final surfaceColor = AppColor.surfaceSheet.of(context);
+    final primaryTextColor = theme.colorScheme.onSurface;
+    final subtextColor = theme.colorScheme.onSurfaceVariant;
 
     return Container(
       decoration: BoxDecoration(
@@ -406,9 +407,7 @@ class _CommentInputBarState extends State<CommentInputBar> {
                 child: Container(
                   constraints: const BoxConstraints(maxHeight: 110),
                   decoration: BoxDecoration(
-                    color: isDark
-                        ? Colors.white.withValues(alpha: 0.08)
-                        : const Color(0xFFF1F3F5),
+                    color: AppColor.surfacePill.of(context),
                     borderRadius: AppRadius.xxl,
                   ),
                   padding: AppPadding.hLg,

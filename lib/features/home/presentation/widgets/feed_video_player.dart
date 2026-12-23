@@ -4,6 +4,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:lotus_connect/app/theme/app_color.dart';
 import 'package:lotus_connect/app/theme/app_size.dart';
 import 'package:lotus_connect/core/logging/app_logger.dart';
 import 'package:lotus_connect/core/utils/media_url_normalizer.dart';
@@ -478,9 +479,7 @@ class _FeedVideoPlayerState extends ConsumerState<FeedVideoPlayer>
 
   Widget _buildPlaceholder(ThemeData theme) {
     return ColoredBox(
-      color: theme.brightness == Brightness.dark
-          ? const Color(0xFF1E1E22)
-          : const Color(0xFFF0F0F0),
+      color: AppColor.mediaPlaceholder.of(context),
       child: const Center(
         child: SizedBox(
           width: AppSize.loaderSizeMd,
