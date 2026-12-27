@@ -42,8 +42,8 @@ A production-ready Flutter communication and social network platform built with 
 ### Person-to-Person (P2P) Chat
 - **Video Link**: [P2P Chat Demo](http://devblocks.tech/wp-content/uploads/2026/12/chat-feature-demo.mov)
 
-### Audio & Video Calling
-- **Video Link**: [Video Call Demo](https://devblocks.tech/wp-content/uploads/2026/08/lotus_connect_video_call.mov)
+<!-- ### Audio & Video Calling
+- **Video Link**: [Video Call Demo](https://devblocks.tech/wp-content/uploads/2026/08/lotus_connect_video_call.mov) -->
 
 ---
 
